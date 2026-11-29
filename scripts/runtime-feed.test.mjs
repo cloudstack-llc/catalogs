@@ -405,12 +405,11 @@ test("v3 dev lists the trainer from its dev publish; stable and v2 never ask", a
   assert.throws(() => validateRuntimeFeed(stable, "stable", { feedVersion: 3 }), /trainer is not enabled for the stable channel/);
 });
 
-test("v3 dev lists the Metal image engine as images-fast; stable and v2 never ask", async () => {
+test("v3 lists the Metal image engine as images-fast from each channel's publish; v2 never asks", async () => {
   const published = fixtureFetch({ imagesFast: "published" });
   const dev = await build({ fetchImpl: published, channel: "dev", feedVersion: 3 });
   const fast = dev.releases.find((release) => release.runtimeId === "images-fast");
-  const url = "https://nexus-assets.msty.ai/msty-nexus/runtime/images-nnc/latest/dev/msty-nexus-images-nnc.tgz";
-  assert.deepEqual(fast.artifacts, [{
+  const artifact = (url) => [{
     os: "darwin",
     arch: "arm64",
     backend: "nnc",
@@ -419,26 +418,36 @@ test("v3 dev lists the Metal image engine as images-fast; stable and v2 never as
     sizeBytes: 4200000,
     archiveFormat: "tar.gz",
     executablePath: "msty-nexus-images-nnc_0.1.0_darwin_arm64/msty-nexus-images-nnc",
-  }]);
+  }];
+  assert.deepEqual(fast.artifacts, artifact("https://nexus-assets.msty.ai/msty-nexus/runtime/images-nnc/latest/dev/msty-nexus-images-nnc.tgz"));
   assert.equal(fast.runtimeVersion, "0.1.0");
 
-  for (const [channel, feedVersion] of [["stable", 3], ["dev", 2], ["stable", 2]]) {
+  // Stable reads latest/ and points at the immutable versioned copy.
+  const asked = [];
+  const stableFetch = async (target, options) => {
+    if (target.includes("/images-nnc/")) asked.push(target);
+    return published(target, options);
+  };
+  const stable = await build({ fetchImpl: stableFetch, channel: "stable", feedVersion: 3 });
+  const stableFast = stable.releases.find((release) => release.runtimeId === "images-fast");
+  assert.deepEqual(stableFast.artifacts, artifact("https://nexus-assets.msty.ai/msty-nexus/runtime/images-nnc/0.1.0/msty-nexus-images-nnc.tgz"));
+  assert.equal(asked.some((url) => url.includes("/latest/dev/")), false);
+
+  for (const channel of ["dev", "stable"]) {
     const fetchImpl = async (target, options) => {
-      assert.equal(target.includes("/images-nnc/"), false, `${channel} v${feedVersion} must not ask for the Metal image engine`);
+      assert.equal(target.includes("/images-nnc/"), false, `${channel} v2 must not ask for the Metal image engine`);
       return published(target, options);
     };
-    assert.equal(runtimeIds(await build({ fetchImpl, channel, feedVersion })).includes("images-fast"), false);
+    assert.equal(runtimeIds(await build({ fetchImpl, channel, feedVersion: 2 })).includes("images-fast"), false);
   }
 
-  assert.equal(runtimeIds(await build({ fetchImpl: fixtureFetch(), channel: "dev", feedVersion: 3 })).includes("images-fast"), false);
+  for (const channel of ["dev", "stable"]) {
+    assert.equal(runtimeIds(await build({ fetchImpl: fixtureFetch(), channel, feedVersion: 3 })).includes("images-fast"), false);
+  }
   await assert.rejects(build({ fetchImpl: fixtureFetch({ imagesFast: "malformed" }), channel: "dev", feedVersion: 3 }), /Metal image runtime manifest identity is invalid/);
   assert.throws(() => validateRuntimeFeed(dev, "dev"), /unsupported runtime images-fast in a v2 feed/);
   const nncInV2 = structuredClone(dev);
   nncInV2.releases = nncInV2.releases.filter((release) => ["ollama", "llamacpp", "mlx"].includes(release.runtimeId));
   nncInV2.releases.find((release) => release.runtimeId === "mlx").artifacts[0].backend = "nnc";
   assert.throws(() => validateRuntimeFeed(nncInV2, "dev"), /backend nnc is not allowed in a v2 feed/);
-  const stable = structuredClone(dev);
-  for (const release of stable.releases) release.channel = "stable";
-  stable.releases = stable.releases.filter((release) => !["foundationmodels", "trainer"].includes(release.runtimeId));
-  assert.throws(() => validateRuntimeFeed(stable, "stable", { feedVersion: 3 }), /images-fast is not enabled for the stable channel/);
 });

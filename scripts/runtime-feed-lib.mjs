@@ -28,9 +28,7 @@ export const TRAINER_CHANNELS = new Set(["dev"]);
 export const DEFAULT_TRAINER_ASSET_URL =
   "https://nexus-assets.msty.ai/msty-nexus/runtime/trainer/latest/msty-nexus-trainer.tgz";
 // The Metal image engine (msty-nexus-images-nnc) runs as the `images-fast`
-// service beside `images`. It has a dev test lane only (latest/dev/). Add
-// "stable" once it has a production publish.
-export const IMAGES_FAST_CHANNELS = new Set(["dev"]);
+// service beside `images`. Each channel lists it once its publish exists.
 export const DEFAULT_IMAGES_FAST_ASSET_URL =
   "https://nexus-assets.msty.ai/msty-nexus/runtime/images-nnc/latest/msty-nexus-images-nnc.tgz";
 
@@ -551,8 +549,10 @@ async function buildTrainerRelease(fetchImpl, channel, publishedAt, assetURL) {
   };
 }
 
-// The Metal image engine is read from its dev test publish (latest/dev/),
-// which has no versioned copy and is pinned by SHA-256. Its manifest names
+// The Metal image engine follows the image runtime's asset contract: the
+// stable channel reads latest/ and points at the immutable <version>/ copy,
+// and the dev channel reads the dev publish (latest/dev/), pinned by
+// SHA-256. Each channel lists it once its publish exists. Its manifest names
 // the `images` runtime's `nnc` variant; the feed lists it under
 // `images-fast`, the service that runs it beside `images`, so the main
 // image engine on a Mac does not change. Returns null only when the manifest
@@ -561,9 +561,9 @@ async function buildImagesFastRelease(fetchImpl, channel, publishedAt, assetURL)
   const parsed = new URL(assetURL);
   invariant(parsed.protocol === "https:" && parsed.search === "" && parsed.hash === "", "Metal image runtime asset URL must be immutable HTTPS metadata input");
   invariant(parsed.pathname.endsWith("/images-nnc/latest/msty-nexus-images-nnc.tgz"), "Metal image runtime asset URL must be the latest msty-nexus-images-nnc.tgz alias");
-  invariant(channel === "dev", "The Metal image runtime has a dev lane only");
-  const devURL = assetURL.replace("/images-nnc/latest/", "/images-nnc/latest/dev/");
-  const prefix = devURL.slice(0, -"msty-nexus-images-nnc.tgz".length);
+  const dev = channel === "dev";
+  if (dev) assetURL = assetURL.replace("/images-nnc/latest/", "/images-nnc/latest/dev/");
+  const prefix = assetURL.slice(0, -"msty-nexus-images-nnc.tgz".length);
   const probe = await fetchImpl(`${prefix}runtime-manifest.json`, { method: "HEAD", redirect: "follow" });
   if (probe.status === 404) return null;
   const manifestResponse = await fetchWithRetry(`${prefix}runtime-manifest.json`, { fetchImpl });
@@ -579,7 +579,8 @@ async function buildImagesFastRelease(fetchImpl, channel, publishedAt, assetURL)
   const checksumLine = checksumText.split(/\r?\n/).find((line) => line.trim().endsWith("msty-nexus-images-nnc.tgz"));
   const sha256 = String(checksumLine ?? "").trim().split(/\s+/)[0]?.toLowerCase();
   invariant(SHA256.test(sha256), "Metal image runtime checksum file did not contain a valid archive SHA-256");
-  const head = await fetchWithRetry(devURL, { fetchImpl, method: "HEAD" });
+  const versionedURL = dev ? assetURL : assetURL.replace("/images-nnc/latest/", `/images-nnc/${version}/`);
+  const head = await fetchWithRetry(versionedURL, { fetchImpl, method: "HEAD" });
   const sizeBytes = Number(head.headers.get("content-length"));
   integer(sizeBytes, "Metal image runtime artifact content-length");
   return {
@@ -587,12 +588,12 @@ async function buildImagesFastRelease(fetchImpl, channel, publishedAt, assetURL)
     channel,
     runtimeVersion: version,
     publishedAt,
-    source: { type: "msty_asset", url: devURL },
+    source: { type: "msty_asset", url: versionedURL },
     artifacts: [{
       os: "darwin",
       arch: "arm64",
       backend: "nnc",
-      url: devURL,
+      url: versionedURL,
       sha256,
       sizeBytes,
       archiveFormat: "tar.gz",
@@ -684,7 +685,6 @@ export async function buildRuntimeFeed({
   trainerAssetURL = DEFAULT_TRAINER_ASSET_URL,
   trainerChannels = TRAINER_CHANNELS,
   imagesFastAssetURL = DEFAULT_IMAGES_FAST_ASSET_URL,
-  imagesFastChannels = IMAGES_FAST_CHANNELS,
 }) {
   feedVersion = parseFeedVersion(feedVersion);
   invariant(channel === "stable" || channel === "dev", "runtime feed channel must be stable or dev");
@@ -709,8 +709,8 @@ export async function buildRuntimeFeed({
     const trainer = await buildTrainerRelease(fetchImpl, channel, publishedAt, trainerAssetURL);
     if (trainer) releases.push(trainer);
   }
-  // The Metal image engine is v3 only too, with a dev lane only.
-  if (feedVersion >= 3 && imagesFastChannels.has(channel)) {
+  // The Metal image engine is v3 only too.
+  if (feedVersion >= 3) {
     const imagesFast = await buildImagesFastRelease(fetchImpl, channel, publishedAt, imagesFastAssetURL);
     if (imagesFast) releases.push(imagesFast);
   }
@@ -739,10 +739,6 @@ export function validateRuntimeFeed(feed, expectedChannel, { feedVersion = 2 } =
     invariant(
       runtimeId !== "trainer" || TRAINER_CHANNELS.has(expectedChannel),
       `trainer is not enabled for the ${expectedChannel} channel`,
-    );
-    invariant(
-      runtimeId !== "images-fast" || IMAGES_FAST_CHANNELS.has(expectedChannel),
-      `images-fast is not enabled for the ${expectedChannel} channel`,
     );
     invariant(!byID.has(runtimeId), `duplicate runtime ${runtimeId}`);
     byID.set(runtimeId, release);
