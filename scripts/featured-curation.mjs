@@ -9,6 +9,8 @@
 //
 // Per model:
 //   ollama  the Ollama tag, read from v1/ollama-models.json
+//   ollamaMlx  an MLX-format tag of the same model, for Apple Silicon Macs.
+//           Runtimes on other machines keep the ollama tag
 //   gguf    a Hugging Face repository with a single-file GGUF
 //   mlx     a Hugging Face MLX repository; the whole repository is the download
 //   base    the publisher's original repository, for rows with no Ollama tag:
@@ -28,14 +30,14 @@ export const MODELS = [
     id: "qwen3.5-9b", name: "Qwen3.5 9B", publisher: "Qwen",
     summary: "Strong all-round chat with a very long context. A good first model.",
     capabilities: ["chat", "tools", "reasoning", "vision"],
-    ollama: "qwen3.5:9b", gguf: "unsloth/Qwen3.5-9B-GGUF", mlx: "mlx-community/Qwen3.5-9B-MLX-4bit",
+    ollama: "qwen3.5:9b", ollamaMlx: "qwen3.5:9b-mlx", gguf: "unsloth/Qwen3.5-9B-GGUF", mlx: "mlx-community/Qwen3.5-9B-MLX-4bit",
     tier: "good", watch: "Qwen3.",
   },
   {
     id: "gemma4-12b", name: "Gemma 4 12B", publisher: "Google",
     summary: "Frontier-level quality at a size a laptop can hold.",
     capabilities: ["chat", "tools", "vision"],
-    ollama: "gemma4:12b", gguf: "unsloth/gemma-4-12b-it-GGUF", mlx: "mlx-community/gemma-4-12B-it-qat-4bit",
+    ollama: "gemma4:12b", ollamaMlx: "gemma4:12b-mlx", gguf: "unsloth/gemma-4-12b-it-GGUF", mlx: "mlx-community/gemma-4-12B-it-qat-4bit",
     tier: "good", watch: "gemma-4",
   },
   {
@@ -58,14 +60,14 @@ export const MODELS = [
     id: "qwen3.8-27b", name: "Qwen3.8 27B", publisher: "Qwen",
     summary: "Qwen's flagship open model, strong on coding and research.",
     capabilities: ["chat", "tools", "reasoning"],
-    ollama: "qwen3.8:27b", gguf: "ggml-org/Qwen3.8-27B-GGUF", mlx: "mlx-community/Qwen3.8-27B-4bit",
+    ollama: "qwen3.8:27b", ollamaMlx: "qwen3.8:27b-mlx", gguf: "ggml-org/Qwen3.8-27B-GGUF", mlx: "mlx-community/Qwen3.8-27B-4bit",
     tier: "strong", coding: true, watch: "Qwen3.",
   },
   {
     id: "qwen3.6-35b", name: "Qwen3.6 35B", publisher: "Qwen",
     summary: "A mixture-of-experts model tuned for agentic coding and long thinking.",
     capabilities: ["chat", "tools", "reasoning"],
-    ollama: "qwen3.6:35b", gguf: "unsloth/Qwen3.6-35B-A3B-GGUF", mlx: "mlx-community/Qwen3.6-35B-A3B-4bit",
+    ollama: "qwen3.6:35b", ollamaMlx: "qwen3.6:35b-mlx", gguf: "unsloth/Qwen3.6-35B-A3B-GGUF", mlx: "mlx-community/Qwen3.6-35B-A3B-4bit",
     tier: "strong", coding: true, watch: "Qwen3.",
   },
   {
@@ -79,7 +81,7 @@ export const MODELS = [
     id: "nemotron-3.5-lightning", name: "Nemotron 3.5 Lightning 30B", publisher: "NVIDIA",
     summary: "A 30B mixture-of-experts model with a one-million-token context.",
     capabilities: ["chat", "tools", "reasoning"],
-    ollama: "nemotron-3.5-lightning:30b", gguf: "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
+    ollama: "nemotron-3.5-lightning:30b", ollamaMlx: "nemotron-3.5-lightning:30b-mlx", gguf: "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
     mlx: "mlx-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-4bit",
     tier: "strong", watch: "NVIDIA-Nemotron",
   },
@@ -94,7 +96,7 @@ export const MODELS = [
     id: "muse-glimmer-30b", name: "Muse Glimmer 30B", publisher: "Meta",
     summary: "Meta's open model for always-on local agents.",
     capabilities: ["chat", "tools"],
-    ollama: "muse-glimmer:30b", gguf: "meta-models/Muse-Glimmer-30B-GGUF", mlx: "mlx-community/Muse-Glimmer-30B-4bit",
+    ollama: "muse-glimmer:30b", ollamaMlx: "muse-glimmer:30b-mlx", gguf: "meta-models/Muse-Glimmer-30B-GGUF", mlx: "mlx-community/Muse-Glimmer-30B-4bit",
     tier: "strong", watch: "Muse",
   },
   // --- coding ---
@@ -155,7 +157,7 @@ export const MODELS = [
     id: "nemotron-3-nano", name: "Nemotron 3 Nano 30B", publisher: "NVIDIA",
     summary: "Efficient agentic reasoning with a one-million-token context.",
     capabilities: ["chat", "reasoning", "tools"],
-    ollama: "nemotron-3-nano:30b", gguf: "unsloth/Nemotron-3-Nano-30B-A3B-GGUF",
+    ollama: "nemotron-3-nano:30b", ollamaMlx: "nemotron-3-nano:30b-mlx", gguf: "unsloth/Nemotron-3-Nano-30B-A3B-GGUF",
     mlx: "mlx-community/NVIDIA-Nemotron-3-Nano-30B-A3B-4bit",
     tier: "good", watch: "NVIDIA-Nemotron",
   },
@@ -193,14 +195,14 @@ export const MODELS = [
     id: "qwen3.5-0.8b", name: "Qwen3.5 0.8B", publisher: "Qwen",
     summary: "Under a gigabyte, and still holds a conversation.",
     capabilities: ["chat"],
-    ollama: "qwen3.5:0.8b", gguf: "unsloth/Qwen3.5-0.8B-GGUF", mlx: "mlx-community/Qwen3.5-0.8B-4bit",
+    ollama: "qwen3.5:0.8b", ollamaMlx: "qwen3.5:0.8b-mlx", gguf: "unsloth/Qwen3.5-0.8B-GGUF", mlx: "mlx-community/Qwen3.5-0.8B-4bit",
     tier: "good",
   },
   {
     id: "qwen3.5-2b", name: "Qwen3.5 2B", publisher: "Qwen",
     summary: "The smallest Qwen3.5 that still does tool calling well.",
     capabilities: ["chat", "tools"],
-    ollama: "qwen3.5:2b", gguf: "bartowski/Qwen_Qwen3.5-2B-GGUF", mlx: "mlx-community/Qwen3.5-2B-MLX-8bit",
+    ollama: "qwen3.5:2b", ollamaMlx: "qwen3.5:2b-mlx", gguf: "bartowski/Qwen_Qwen3.5-2B-GGUF", mlx: "mlx-community/Qwen3.5-2B-MLX-8bit",
     tier: "good",
   },
   {

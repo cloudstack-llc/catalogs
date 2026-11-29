@@ -230,6 +230,19 @@ export function buildArtifact({ curation, ollama, hub, generatedAt }) {
       if (size) install.size_bytes = size;
       else problems.push(`${entry.id}: ollama size ${JSON.stringify(tag.size)} is unreadable`);
       if (info.quantization) install.quantization = info.quantization;
+      // The MLX-format tag rides on the same install, not as a second Ollama
+      // install, so older Runtimes ignore it instead of listing the model
+      // twice. Only Apple Silicon Runtimes use it.
+      if (entry.ollamaMlx) {
+        const mlxTag = ollama.get(entry.ollamaMlx);
+        const mlxSize = mlxTag ? parseSize(mlxTag.size) : 0;
+        if (!mlxTag) problems.push(`${entry.id}: ollama mlx tag ${entry.ollamaMlx} is not in the catalog`);
+        else if (!mlxSize) problems.push(`${entry.id}: ollama mlx size ${JSON.stringify(mlxTag.size)} is unreadable`);
+        else {
+          install.mlx_model = entry.ollamaMlx;
+          install.mlx_size_bytes = mlxSize;
+        }
+      }
       installs.push(install);
     } else if (entry.base) {
       const named = NAMED_PARAMETERS.exec(entry.base);
