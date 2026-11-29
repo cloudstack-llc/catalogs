@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T00:53:10Z",
+  "generated_at": "2026-11-29T12:41:55Z",
   "source": {"url":"https://ollama.com/library"},
   "counts": {"models":272,"tags":7642,"missing_model_info":239,"shapes":7387},
   "models": [
@@ -163,8 +163,8 @@
         {"tag":"671b-fp16","size":"1.3TB","digest":"3f9ee65b4e69","model_info":{"contextWindow":"160K","parameters":"671b","quantization":"F16","arch":"deepseek2","shape":{"arch":"deepseek2","block_count":61,"embedding_length":7168,"context_length":163840,"attention.head_count":128,"attention.head_count_kv":128,"attention.key_length":192,"attention.kv_lora_rank":512,"rope.dimension_count":64}}}
       ],
       "params": ["tools","thinking","1.5b","7b","8b","14b","32b","70b","671b"],
-      "pulls": "95.5M",
-      "pulls_approx": 95500000,
+      "pulls": "95.6M",
+      "pulls_approx": 95600000,
       "updated": "1 year ago",
       "updated_at": "2025-07-02T06:09:00Z"
     },
@@ -750,8 +750,8 @@
         {"tag":"31b-nvfp4","size":"19GB","digest":"a22a363052da","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["vision","tools","thinking","audio","cloud","e2b","e4b","12b","26b","31b"],
-      "pulls": "30M",
-      "pulls_approx": 30000000,
+      "pulls": "30.1M",
+      "pulls_approx": 30100000,
       "updated": "1 month ago",
       "updated_at": "2026-10-12T22:18:00Z",
       "cloud": true,
@@ -835,8 +835,8 @@
         {"tag":"122b-a10b-q4_K_M","size":"81GB","digest":"8b9d11d807c5","model_info":{"contextWindow":"256K","parameters":"125b","quantization":"Q4_K_M","arch":"qwen35moe","shape":{"arch":"qwen35moe","block_count":48,"embedding_length":3072,"context_length":262144,"attention.head_count":32,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","tools","thinking","0.8b","2b","4b","9b","27b","35b","122b"],
-      "pulls": "27.7M",
-      "pulls_approx": 27700000,
+      "pulls": "27.8M",
+      "pulls_approx": 27800000,
       "updated": "1 month ago",
       "updated_at": "2026-10-13T17:35:00Z"
     },
@@ -2156,7 +2156,7 @@
       "params": ["vision","tools","thinking","27b","35b"],
       "pulls": "7.9M",
       "pulls_approx": 7900000,
-      "updated": "4 weeks ago",
+      "updated": "1 month ago",
       "updated_at": "2026-10-30T01:31:00Z"
     },
     {
@@ -3897,6 +3897,35 @@
       "updated_at": "2026-02-04T07:46:00Z"
     },
     {
+      "name": "moondream",
+      "description": "moondream2 is a small vision language model designed to run efficiently on edge devices.",
+      "tags": [
+        {"tag":"latest","size":"1.7GB","digest":"55fc3abd3867","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"v2","size":"1.7GB","digest":"55fc3abd3867","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b","size":"1.7GB","digest":"55fc3abd3867","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q2_K","size":"1.5GB","digest":"60a4fe10cc8b","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q2_K","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q3_K_S","size":"1.6GB","digest":"c1f516864beb","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q3_K_S","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q3_K_M","size":"1.7GB","digest":"b7ca95d4df05","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q3_K_M","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q3_K_L","size":"1.7GB","digest":"119dd8c33e4e","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q3_K_L","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q4_0","size":"1.7GB","digest":"55fc3abd3867","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q4_1","size":"1.8GB","digest":"d3555a3ddc4b","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_1","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q4_K_S","size":"1.7GB","digest":"6858752db2f4","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_K_S","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q4_K_M","size":"1.8GB","digest":"c865c80afc38","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_K_M","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q5_0","size":"1.9GB","digest":"1d82a6c34daa","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q5_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q5_1","size":"2.0GB","digest":"0bc271bb633d","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q5_1","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q5_K_S","size":"1.9GB","digest":"85200c02ea40","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q5_K_S","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q5_K_M","size":"2.0GB","digest":"521316e36d6e","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q5_K_M","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q6_K","size":"2.1GB","digest":"5ff1472b766d","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q6_K","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-q8_0","size":"2.4GB","digest":"0e65c7807dc3","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q8_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
+        {"tag":"1.8b-v2-fp16","size":"3.7GB","digest":"8921b6c3990a","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"F16","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}}
+      ],
+      "params": ["vision","1.8b"],
+      "pulls": "2.3M",
+      "pulls_approx": 2300000,
+      "updated": "2 years ago",
+      "updated_at": "2024-05-07T21:18:00Z"
+    },
+    {
       "name": "dolphin-llama3",
       "description": "Dolphin 2.9 is a new model with 8B and 70B sizes by Eric Hartford based on Llama 3 that has a variety of instruction, conversational, and coding skills.",
       "tags": [
@@ -3959,35 +3988,6 @@
       "pulls_approx": 2300000,
       "updated": "2 years ago",
       "updated_at": "2024-05-10T22:04:00Z"
-    },
-    {
-      "name": "moondream",
-      "description": "moondream2 is a small vision language model designed to run efficiently on edge devices.",
-      "tags": [
-        {"tag":"latest","size":"1.7GB","digest":"55fc3abd3867","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"v2","size":"1.7GB","digest":"55fc3abd3867","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b","size":"1.7GB","digest":"55fc3abd3867","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q2_K","size":"1.5GB","digest":"60a4fe10cc8b","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q2_K","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q3_K_S","size":"1.6GB","digest":"c1f516864beb","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q3_K_S","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q3_K_M","size":"1.7GB","digest":"b7ca95d4df05","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q3_K_M","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q3_K_L","size":"1.7GB","digest":"119dd8c33e4e","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q3_K_L","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q4_0","size":"1.7GB","digest":"55fc3abd3867","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q4_1","size":"1.8GB","digest":"d3555a3ddc4b","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_1","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q4_K_S","size":"1.7GB","digest":"6858752db2f4","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_K_S","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q4_K_M","size":"1.8GB","digest":"c865c80afc38","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q4_K_M","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q5_0","size":"1.9GB","digest":"1d82a6c34daa","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q5_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q5_1","size":"2.0GB","digest":"0bc271bb633d","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q5_1","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q5_K_S","size":"1.9GB","digest":"85200c02ea40","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q5_K_S","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q5_K_M","size":"2.0GB","digest":"521316e36d6e","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q5_K_M","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q6_K","size":"2.1GB","digest":"5ff1472b766d","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q6_K","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-q8_0","size":"2.4GB","digest":"0e65c7807dc3","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"Q8_0","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}},
-        {"tag":"1.8b-v2-fp16","size":"3.7GB","digest":"8921b6c3990a","model_info":{"contextWindow":"2K","parameters":"1.42b","quantization":"F16","arch":"phi2","projector":{"arch":"clip","parameters":"454m","quantization":"F16"},"shape":{"arch":"phi2","block_count":24,"embedding_length":2048,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":32}}}
-      ],
-      "params": ["vision","1.8b"],
-      "pulls": "2.3M",
-      "pulls_approx": 2300000,
-      "updated": "2 years ago",
-      "updated_at": "2024-05-07T21:18:00Z"
     },
     {
       "name": "glm-4.7-flash",
@@ -6352,23 +6352,6 @@
       "updated_at": "2024-06-24T07:00:00Z"
     },
     {
-      "name": "lfm2",
-      "description": "LFM2 is a family of hybrid models designed for on-device deployment. LFM2-24B-A2B is the largest model in the family, scaling the architecture to 24 billion parameters while keeping inference efficient.",
-      "tags": [
-        {"tag":"latest","size":"14GB","digest":"d6c816d74887","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q4_K_M","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
-        {"tag":"24b","size":"14GB","digest":"d6c816d74887","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q4_K_M","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
-        {"tag":"24b-a2b","size":"14GB","digest":"d6c816d74887","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q4_K_M","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
-        {"tag":"24b-q4_K_M","size":"14GB","digest":"d6c816d74887","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q4_K_M","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
-        {"tag":"24b-q8_0","size":"25GB","digest":"a6771778beca","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q8_0","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
-        {"tag":"24b-bf16","size":"48GB","digest":"aa84dcec6c70","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"F16","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}}
-      ],
-      "params": ["tools","24b"],
-      "pulls": "1.2M",
-      "pulls_approx": 1200000,
-      "updated": "9 months ago",
-      "updated_at": "2026-02-24T01:17:00Z"
-    },
-    {
       "name": "aya",
       "description": "Aya 23, released by Cohere, is a new family of state-of-the-art, multilingual models that support 23 languages.",
       "tags": [
@@ -6411,6 +6394,23 @@
       "pulls_approx": 1200000,
       "updated": "2 years ago",
       "updated_at": "2024-05-23T20:29:00Z"
+    },
+    {
+      "name": "lfm2",
+      "description": "LFM2 is a family of hybrid models designed for on-device deployment. LFM2-24B-A2B is the largest model in the family, scaling the architecture to 24 billion parameters while keeping inference efficient.",
+      "tags": [
+        {"tag":"latest","size":"14GB","digest":"d6c816d74887","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q4_K_M","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
+        {"tag":"24b","size":"14GB","digest":"d6c816d74887","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q4_K_M","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
+        {"tag":"24b-a2b","size":"14GB","digest":"d6c816d74887","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q4_K_M","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
+        {"tag":"24b-q4_K_M","size":"14GB","digest":"d6c816d74887","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q4_K_M","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
+        {"tag":"24b-q8_0","size":"25GB","digest":"a6771778beca","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"Q8_0","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}},
+        {"tag":"24b-bf16","size":"48GB","digest":"aa84dcec6c70","model_info":{"contextWindow":"32K","parameters":"23.8b","quantization":"F16","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":32768,"attention.head_count":32,"attention.key_length":64}}}
+      ],
+      "params": ["tools","24b"],
+      "pulls": "1.2M",
+      "pulls_approx": 1200000,
+      "updated": "9 months ago",
+      "updated_at": "2026-02-24T01:17:00Z"
     },
     {
       "name": "nous-hermes2",
@@ -7646,50 +7646,6 @@
       "updated_at": "2024-10-11T05:58:00Z"
     },
     {
-      "name": "orca2",
-      "description": "Orca 2 is built by Microsoft research, and are a fine-tuned version of Meta's Llama 2 models.  The model is designed to excel particularly in reasoning.",
-      "tags": [
-        {"tag":"latest","size":"3.8GB","digest":"ea98cc422de3","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b","size":"3.8GB","digest":"ea98cc422de3","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"13b","size":"7.4GB","digest":"a8dcfac3ac32","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"7b-q2_K","size":"2.8GB","digest":"2f2dab4b40ee","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q2_K","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q3_K_S","size":"2.9GB","digest":"f0dd7ec070fa","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q3_K_S","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q3_K_M","size":"3.3GB","digest":"d4399b54aee2","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q3_K_M","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q3_K_L","size":"3.6GB","digest":"49d05d9decd4","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q3_K_L","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q4_0","size":"3.8GB","digest":"ea98cc422de3","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q4_1","size":"4.2GB","digest":"3fea2b93215d","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_1","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q4_K_S","size":"3.9GB","digest":"d535ef02a017","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_K_S","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q4_K_M","size":"4.1GB","digest":"93619d71625e","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_K_M","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q5_0","size":"4.7GB","digest":"0da3e963986f","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q5_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q5_1","size":"5.1GB","digest":"9e505122b129","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q5_1","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q5_K_S","size":"4.7GB","digest":"8e8d3fad4a9c","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q5_K_S","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q5_K_M","size":"4.8GB","digest":"156c325b1780","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q5_K_M","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q6_K","size":"5.5GB","digest":"5268e870e74e","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q6_K","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-q8_0","size":"7.2GB","digest":"74bc8213e567","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q8_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"7b-fp16","size":"13GB","digest":"61bd6364c766","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
-        {"tag":"13b-q2_K","size":"5.4GB","digest":"1894951dcdf4","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q2_K","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q3_K_S","size":"5.7GB","digest":"2f11b018f3d9","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q3_K_S","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q3_K_M","size":"6.3GB","digest":"bfb9c1d63867","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q3_K_M","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q3_K_L","size":"6.9GB","digest":"9fcd1fe1c136","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q3_K_L","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q4_0","size":"7.4GB","digest":"a8dcfac3ac32","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q4_1","size":"8.2GB","digest":"5f4ea0781d67","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_1","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q4_K_S","size":"7.4GB","digest":"474f0b43f3d9","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_K_S","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q4_K_M","size":"7.9GB","digest":"d379f87d30c1","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_K_M","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q5_0","size":"9.0GB","digest":"eee22c031e7b","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q5_0","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q5_1","size":"9.8GB","digest":"3a321577ac7e","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q5_1","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q5_K_S","size":"9.0GB","digest":"f8e9283dfba9","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q5_K_S","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q5_K_M","size":"9.2GB","digest":"d5e443067226","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q5_K_M","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q6_K","size":"11GB","digest":"4c059cbdfec7","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q6_K","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-q8_0","size":"14GB","digest":"4e9ddd77d77f","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q8_0","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
-        {"tag":"13b-fp16","size":"26GB","digest":"05c18f850182","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}}
-      ],
-      "params": ["7b","13b"],
-      "pulls": "1M",
-      "pulls_approx": 1000000,
-      "updated": "3 years ago",
-      "updated_at": "2023-11-22T22:13:00Z"
-    },
-    {
       "name": "wizardlm",
       "description": "General use model based on Llama 2.",
       "tags": [
@@ -7774,6 +7730,50 @@
       "updated_at": "2023-10-30T02:54:00Z"
     },
     {
+      "name": "orca2",
+      "description": "Orca 2 is built by Microsoft research, and are a fine-tuned version of Meta's Llama 2 models.  The model is designed to excel particularly in reasoning.",
+      "tags": [
+        {"tag":"latest","size":"3.8GB","digest":"ea98cc422de3","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b","size":"3.8GB","digest":"ea98cc422de3","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"13b","size":"7.4GB","digest":"a8dcfac3ac32","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"7b-q2_K","size":"2.8GB","digest":"2f2dab4b40ee","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q2_K","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q3_K_S","size":"2.9GB","digest":"f0dd7ec070fa","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q3_K_S","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q3_K_M","size":"3.3GB","digest":"d4399b54aee2","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q3_K_M","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q3_K_L","size":"3.6GB","digest":"49d05d9decd4","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q3_K_L","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q4_0","size":"3.8GB","digest":"ea98cc422de3","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q4_1","size":"4.2GB","digest":"3fea2b93215d","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_1","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q4_K_S","size":"3.9GB","digest":"d535ef02a017","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_K_S","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q4_K_M","size":"4.1GB","digest":"93619d71625e","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q4_K_M","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q5_0","size":"4.7GB","digest":"0da3e963986f","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q5_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q5_1","size":"5.1GB","digest":"9e505122b129","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q5_1","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q5_K_S","size":"4.7GB","digest":"8e8d3fad4a9c","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q5_K_S","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q5_K_M","size":"4.8GB","digest":"156c325b1780","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q5_K_M","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q6_K","size":"5.5GB","digest":"5268e870e74e","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q6_K","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-q8_0","size":"7.2GB","digest":"74bc8213e567","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"Q8_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"7b-fp16","size":"13GB","digest":"61bd6364c766","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}},
+        {"tag":"13b-q2_K","size":"5.4GB","digest":"1894951dcdf4","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q2_K","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q3_K_S","size":"5.7GB","digest":"2f11b018f3d9","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q3_K_S","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q3_K_M","size":"6.3GB","digest":"bfb9c1d63867","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q3_K_M","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q3_K_L","size":"6.9GB","digest":"9fcd1fe1c136","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q3_K_L","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q4_0","size":"7.4GB","digest":"a8dcfac3ac32","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_0","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q4_1","size":"8.2GB","digest":"5f4ea0781d67","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_1","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q4_K_S","size":"7.4GB","digest":"474f0b43f3d9","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_K_S","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q4_K_M","size":"7.9GB","digest":"d379f87d30c1","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q4_K_M","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q5_0","size":"9.0GB","digest":"eee22c031e7b","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q5_0","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q5_1","size":"9.8GB","digest":"3a321577ac7e","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q5_1","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q5_K_S","size":"9.0GB","digest":"f8e9283dfba9","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q5_K_S","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q5_K_M","size":"9.2GB","digest":"d5e443067226","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q5_K_M","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q6_K","size":"11GB","digest":"4c059cbdfec7","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q6_K","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-q8_0","size":"14GB","digest":"4e9ddd77d77f","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"Q8_0","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}},
+        {"tag":"13b-fp16","size":"26GB","digest":"05c18f850182","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}}
+      ],
+      "params": ["7b","13b"],
+      "pulls": "1M",
+      "pulls_approx": 1000000,
+      "updated": "3 years ago",
+      "updated_at": "2023-11-22T22:13:00Z"
+    },
+    {
       "name": "deepcoder",
       "description": "DeepCoder is a fully open-Source 14B coder model at O3-mini level, with a 1.5B version also available.",
       "tags": [
@@ -7832,8 +7832,8 @@
         {"tag":"1.5b-fp16","size":"3.1GB","digest":"a099cb640088","model_info":{"contextWindow":"250K","parameters":"1.54b","quantization":"F16","arch":"qwen2","shape":{"arch":"qwen2","block_count":28,"embedding_length":1536,"context_length":256000,"attention.head_count":12,"attention.head_count_kv":2}}}
       ],
       "params": ["0.5b","1.5b"],
-      "pulls": "994.2K",
-      "pulls_approx": 994200,
+      "pulls": "994.7K",
+      "pulls_approx": 994700,
       "updated": "2 years ago",
       "updated_at": "2024-09-11T19:13:00Z"
     },
@@ -7846,8 +7846,8 @@
         {"tag":"278m-mpnet-base-v2-fp16","size":"563MB","digest":"ba13c2e06707","model_info":{"contextWindow":"512","parameters":"277m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":12,"embedding_length":768,"context_length":512,"attention.head_count":12}}}
       ],
       "params": ["embedding","278m"],
-      "pulls": "978.6K",
-      "pulls_approx": 978600,
+      "pulls": "978.8K",
+      "pulls_approx": 978800,
       "updated": "2 years ago",
       "updated_at": "2024-08-07T00:05:00Z"
     },
@@ -7890,8 +7890,8 @@
         {"tag":"8b-text-fp16","size":"17GB","digest":"9b790fecf7f8","model_info":{"contextWindow":"4K","parameters":"8.36b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}}
       ],
       "params": [],
-      "pulls": "970.5K",
-      "pulls_approx": 970500,
+      "pulls": "971.7K",
+      "pulls_approx": 971700,
       "updated": "2 years ago",
       "updated_at": "2024-01-09T03:30:00Z"
     },
@@ -7934,8 +7934,8 @@
         {"tag":"7b-64k-q8_0","size":"7.7GB","digest":"236ce568b73c","model_info":{"contextWindow":"32K","parameters":"7.24b","quantization":"Q8_0","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["7b"],
-      "pulls": "956.9K",
-      "pulls_approx": 956900,
+      "pulls": "957.3K",
+      "pulls_approx": 957300,
       "updated": "3 years ago",
       "updated_at": "2023-11-04T04:20:00Z"
     },
@@ -7977,8 +7977,8 @@
         {"tag":"13b-fp16","size":"26GB","digest":"038c3ee38ca3","model_info":{"contextWindow":"16K","parameters":"13b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":16384,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}}
       ],
       "params": ["13b"],
-      "pulls": "949.9K",
-      "pulls_approx": 949900,
+      "pulls": "950.3K",
+      "pulls_approx": 950300,
       "updated": "2 years ago",
       "updated_at": "2024-01-17T19:53:00Z"
     },
@@ -8010,8 +8010,8 @@
         {"tag":"70b-q5_1","size":"52GB","digest":"b12076361e76","model_info":{"contextWindow":"4K","parameters":"69b","quantization":"Q5_1","arch":"llama","shape":{"arch":"llama","block_count":80,"embedding_length":8192,"context_length":4096,"attention.head_count":64,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["7b","70b"],
-      "pulls": "948.7K",
-      "pulls_approx": 948700,
+      "pulls": "949.2K",
+      "pulls_approx": 949200,
       "updated": "2 years ago",
       "updated_at": "2023-12-05T18:31:00Z"
     },
@@ -8032,8 +8032,8 @@
         {"tag":"30b-mlx","size":"19GB","digest":"d1e17d7dabac","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["tools","thinking","30b"],
-      "pulls": "941.4K",
-      "pulls_approx": 941400,
+      "pulls": "942.9K",
+      "pulls_approx": 942900,
       "updated": "1 month ago",
       "updated_at": "2026-10-16T22:27:00Z"
     },
@@ -8060,8 +8060,8 @@
         {"tag":"7b-v1-fp16","size":"15GB","digest":"ad44fb2047c1","model_info":{"contextWindow":"32K","parameters":"7.24b","quantization":"F16","arch":"llama","projector":{"arch":"clip","parameters":"312m","quantization":"F16"},"shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["vision","7b"],
-      "pulls": "936.1K",
-      "pulls_approx": 936100,
+      "pulls": "936.6K",
+      "pulls_approx": 936600,
       "updated": "2 years ago",
       "updated_at": "2023-12-13T19:04:00Z"
     },
@@ -8092,8 +8092,8 @@
         {"tag":"104b-fp16","size":"208GB","digest":"2e7483530ced","model_info":{"contextWindow":"128K","parameters":"104b","quantization":"F16","arch":"command-r","shape":{"arch":"command-r","block_count":64,"embedding_length":12288,"context_length":131072,"attention.head_count":96,"attention.head_count_kv":8}}}
       ],
       "params": ["tools","104b"],
-      "pulls": "856.9K",
-      "pulls_approx": 856900,
+      "pulls": "857.4K",
+      "pulls_approx": 857400,
       "updated": "2 years ago",
       "updated_at": "2024-08-31T07:16:00Z"
     },
@@ -8112,8 +8112,8 @@
         {"tag":"35b-bf16","size":"69GB","digest":"cfc852542826","model_info":{"contextWindow":"256K","parameters":"34.7b","quantization":"BF16","arch":"qwen35moe","shape":{"arch":"qwen35moe","block_count":40,"embedding_length":2048,"context_length":262144,"attention.head_count":16,"attention.head_count_kv":2,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["tools","thinking","9b","35b"],
-      "pulls": "815.5K",
-      "pulls_approx": 815500,
+      "pulls": "816.5K",
+      "pulls_approx": 816500,
       "updated": "5 months ago",
       "updated_at": "2026-06-27T20:45:00Z"
     },
@@ -8136,8 +8136,8 @@
         {"tag":"32b-fp16","size":"64GB","digest":"3c652371e959","model_info":{"contextWindow":"32K","parameters":"32b","quantization":"F16","arch":"exaone","shape":{"arch":"exaone","block_count":64,"embedding_length":5120,"context_length":32768,"attention.head_count":40,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["2.4b","7.8b","32b"],
-      "pulls": "809.6K",
-      "pulls_approx": 809600,
+      "pulls": "809.9K",
+      "pulls_approx": 809900,
       "updated": "1 year ago",
       "updated_at": "2025-03-19T17:04:00Z"
     },
@@ -8156,8 +8156,8 @@
         {"tag":"33b-bf16","size":"66GB","digest":"b318f0929784","model_info":{"contextWindow":"128K","parameters":"33b","quantization":"F16","arch":"nemotron_h_omni","shape":{"arch":"nemotron_h_omni","block_count":52,"embedding_length":2688,"context_length":131072,"attention.head_count":32,"attention.key_length":128,"rope.dimension_count":128}}}
       ],
       "params": ["vision","tools","thinking","audio","33b"],
-      "pulls": "770.7K",
-      "pulls_approx": 770700,
+      "pulls": "773K",
+      "pulls_approx": 773000,
       "updated": "1 month ago",
       "updated_at": "2026-10-18T21:14:00Z"
     },
@@ -8174,8 +8174,8 @@
         {"tag":"671b-fp16","size":"1.3TB","digest":"d8237c306c16","model_info":{"contextWindow":"160K","parameters":"671b","quantization":"F16","arch":"deepseek2","shape":{"arch":"deepseek2","block_count":61,"embedding_length":7168,"context_length":163840,"attention.head_count":128,"attention.head_count_kv":1,"attention.key_length":576,"attention.key_length_mla":192,"attention.kv_lora_rank":512,"rope.dimension_count":64}}}
       ],
       "params": ["tools","thinking","671b"],
-      "pulls": "766.6K",
-      "pulls_approx": 766600,
+      "pulls": "767K",
+      "pulls_approx": 767000,
       "updated": "1 year ago",
       "updated_at": "2025-09-27T00:46:00Z"
     },
@@ -8203,8 +8203,8 @@
         {"tag":"1.1b-v2.8-fp16","size":"2.2GB","digest":"adb3e462abb8","model_info":{"contextWindow":"4K","parameters":"1.1b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":22,"embedding_length":2048,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":4,"rope.dimension_count":64}}}
       ],
       "params": ["1.1b"],
-      "pulls": "766.3K",
-      "pulls_approx": 766300,
+      "pulls": "766.6K",
+      "pulls_approx": 766600,
       "updated": "2 years ago",
       "updated_at": "2024-01-30T09:39:00Z"
     },
@@ -8231,8 +8231,8 @@
         {"tag":"7b-fp16","size":"13GB","digest":"6f397a061510","model_info":{"contextWindow":"4K","parameters":"6.74b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}}
       ],
       "params": ["7b"],
-      "pulls": "762.2K",
-      "pulls_approx": 762200,
+      "pulls": "762.4K",
+      "pulls_approx": 762400,
       "updated": "3 years ago",
       "updated_at": "2023-10-29T06:00:00Z"
     },
@@ -8259,8 +8259,8 @@
         {"tag":"4b-instruct-fp16","size":"8.4GB","digest":"d0d806e9853c","model_info":{"contextWindow":"4K","parameters":"4.19b","quantization":"F16","arch":"nemotron","shape":{"arch":"nemotron","block_count":32,"embedding_length":3072,"context_length":4096,"attention.head_count":24,"attention.head_count_kv":8,"rope.dimension_count":64}}}
       ],
       "params": ["tools","4b"],
-      "pulls": "756K",
-      "pulls_approx": 756000,
+      "pulls": "756.4K",
+      "pulls_approx": 756400,
       "updated": "2 years ago",
       "updated_at": "2024-09-18T20:21:00Z"
     },
@@ -8287,8 +8287,8 @@
         {"tag":"9b-all-fp16","size":"19GB","digest":"c3cd6eb1916f","model_info":{"contextWindow":"128K","parameters":"9.4b","quantization":"F16","arch":"chatglm","shape":{"arch":"chatglm","block_count":40,"embedding_length":4096,"context_length":131072,"attention.head_count":32,"attention.head_count_kv":2,"rope.dimension_count":64}}}
       ],
       "params": ["9b"],
-      "pulls": "727.4K",
-      "pulls_approx": 727400,
+      "pulls": "727.8K",
+      "pulls_approx": 727800,
       "updated": "2 years ago",
       "updated_at": "2024-07-09T01:33:00Z"
     },
@@ -8301,8 +8301,8 @@
         {"tag":"3b-bf16","size":"6.7GB","digest":"0e7b018b8a22","model_info":{"contextWindow":"8K","parameters":"3.34b","quantization":"F16","arch":"deepseekocr","shape":{"arch":"deepseekocr","block_count":12,"embedding_length":1280,"context_length":8192,"attention.head_count":10,"attention.head_count_kv":10}}}
       ],
       "params": ["vision","3b"],
-      "pulls": "724.2K",
-      "pulls_approx": 724200,
+      "pulls": "724.9K",
+      "pulls_approx": 724900,
       "updated": "1 year ago",
       "updated_at": "2025-11-19T20:26:00Z"
     },
@@ -8321,8 +8321,8 @@
         {"tag":"8b-instruct-fp16","size":"16GB","digest":"51ed11a37a94","model_info":{"contextWindow":"8K","parameters":"7.77b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":8192,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["1.5b","8b"],
-      "pulls": "711.1K",
-      "pulls_approx": 711100,
+      "pulls": "711.7K",
+      "pulls_approx": 711700,
       "updated": "2 years ago",
       "updated_at": "2024-11-18T07:31:00Z"
     },
@@ -8380,8 +8380,8 @@
         {"tag":"30b-bf16","size":"58GB","digest":"e2e7d6de1890","model_info":{"contextWindow":"128K","parameters":"28.9b","quantization":"BF16","arch":"granite","shape":{"arch":"granite","block_count":64,"embedding_length":4096,"context_length":131072,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["tools","3b","8b","30b"],
-      "pulls": "695.7K",
-      "pulls_approx": 695700,
+      "pulls": "697.1K",
+      "pulls_approx": 697100,
       "updated": "6 months ago",
       "updated_at": "2026-05-19T21:58:00Z"
     },
@@ -8409,8 +8409,8 @@
         {"tag":"13b-llama2-fp16","size":"26GB","digest":"b972b4fcf399","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}}
       ],
       "params": ["13b"],
-      "pulls": "683.4K",
-      "pulls_approx": 683400,
+      "pulls": "683.7K",
+      "pulls_approx": 683700,
       "updated": "3 years ago",
       "updated_at": "2023-10-28T15:29:00Z"
     },
@@ -8437,8 +8437,8 @@
         {"tag":"70b-instruct-fp16","size":"141GB","digest":"e02a46ff1109","model_info":{"contextWindow":"128K","parameters":"70.6b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":80,"embedding_length":8192,"context_length":131072,"attention.head_count":64,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128}}}
       ],
       "params": ["tools","70b"],
-      "pulls": "662K",
-      "pulls_approx": 662000,
+      "pulls": "662.3K",
+      "pulls_approx": 662300,
       "updated": "2 years ago",
       "updated_at": "2024-10-16T23:10:00Z"
     },
@@ -8465,8 +8465,8 @@
         {"tag":"70b-fp16","size":"141GB","digest":"e04ae4d96458","model_info":{"contextWindow":"128K","parameters":"70.6b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":80,"embedding_length":8192,"context_length":131072,"attention.head_count":64,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["70b"],
-      "pulls": "648.9K",
-      "pulls_approx": 648900,
+      "pulls": "649.1K",
+      "pulls_approx": 649100,
       "updated": "2 years ago",
       "updated_at": "2024-09-09T05:16:00Z"
     },
@@ -8489,8 +8489,8 @@
         {"tag":"32b-instruct-fp16","size":"64GB","digest":"323957e0b2cf","model_info":{"contextWindow":"32K","parameters":"32b","quantization":"F16","arch":"exaone","shape":{"arch":"exaone","block_count":64,"embedding_length":5120,"context_length":32768,"attention.head_count":40,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["2.4b","7.8b","32b"],
-      "pulls": "633.5K",
-      "pulls_approx": 633500,
+      "pulls": "634.2K",
+      "pulls_approx": 634200,
       "updated": "1 year ago",
       "updated_at": "2024-12-10T08:03:00Z"
     },
@@ -8519,8 +8519,8 @@
         {"tag":"13b-llama2-chat-fp16","size":"26GB","digest":"601feec09706","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}}
       ],
       "params": ["13b"],
-      "pulls": "631.5K",
-      "pulls_approx": 631500,
+      "pulls": "631.8K",
+      "pulls_approx": 631800,
       "updated": "3 years ago",
       "updated_at": "2023-10-29T06:38:00Z"
     },
@@ -8539,8 +8539,8 @@
         {"tag":"80b-a3b-thinking-fp16","size":"159GB","digest":"e98f2371bd81","model_info":{"contextWindow":"256K","parameters":"79.7b","quantization":"F16","arch":"qwen3next","shape":{"arch":"qwen3next","block_count":48,"embedding_length":2048,"context_length":262144,"attention.head_count":16,"attention.head_count_kv":2,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["tools","thinking","80b"],
-      "pulls": "627.2K",
-      "pulls_approx": 627200,
+      "pulls": "627.6K",
+      "pulls_approx": 627600,
       "updated": "11 months ago",
       "updated_at": "2025-12-05T04:37:00Z"
     },
@@ -8567,8 +8567,8 @@
         {"tag":"72b-fp16","size":"145GB","digest":"1efa8264c375","model_info":{"contextWindow":"32K","parameters":"72.7b","quantization":"F16","arch":"qwen2","shape":{"arch":"qwen2","block_count":80,"embedding_length":8192,"context_length":32768,"attention.head_count":64,"attention.head_count_kv":8}}}
       ],
       "params": ["tools","72b"],
-      "pulls": "625.7K",
-      "pulls_approx": 625700,
+      "pulls": "626K",
+      "pulls_approx": 626000,
       "updated": "2 years ago",
       "updated_at": "2024-11-15T23:37:00Z"
     },
@@ -8596,8 +8596,8 @@
         {"tag":"8x7b-dpo-fp16","size":"93GB","digest":"42c40087888d","model_info":{"contextWindow":"32K","parameters":"46.7b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["8x7b"],
-      "pulls": "624.8K",
-      "pulls_approx": 624800,
+      "pulls": "625.1K",
+      "pulls_approx": 625100,
       "updated": "1 year ago",
       "updated_at": "2024-12-20T01:05:00Z"
     },
@@ -8625,8 +8625,8 @@
         {"tag":"13b-16k-fp16","size":"26GB","digest":"9751b8872dce","model_info":{"contextWindow":"16K","parameters":"13b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":16384,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}}
       ],
       "params": ["13b"],
-      "pulls": "603.3K",
-      "pulls_approx": 603300,
+      "pulls": "603.6K",
+      "pulls_approx": 603600,
       "updated": "2 years ago",
       "updated_at": "2023-12-27T20:51:00Z"
     },
@@ -8655,8 +8655,8 @@
         {"tag":"120b-v2.2-fp16","size":"241GB","digest":"cf54e31cfdd8","model_info":{"contextWindow":"4K","parameters":"120b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":140,"embedding_length":8192,"context_length":4096,"attention.head_count":64,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["120b"],
-      "pulls": "603.3K",
-      "pulls_approx": 603300,
+      "pulls": "603.5K",
+      "pulls_approx": 603500,
       "updated": "2 years ago",
       "updated_at": "2024-01-11T01:25:00Z"
     },
@@ -8683,8 +8683,8 @@
         {"tag":"3.8b-fp16","size":"7.6GB","digest":"d8bc760a64ed","model_info":{"contextWindow":"4K","parameters":"3.82b","quantization":"F16","arch":"phi3","shape":{"arch":"phi3","block_count":32,"embedding_length":3072,"context_length":4096,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":96}}}
       ],
       "params": ["3.8b"],
-      "pulls": "601.6K",
-      "pulls_approx": 601600,
+      "pulls": "602K",
+      "pulls_approx": 602000,
       "updated": "2 years ago",
       "updated_at": "2024-07-22T23:54:00Z"
     },
@@ -8711,8 +8711,8 @@
         {"tag":"7b-v0.1-fp16","size":"14GB","digest":"ce1616d5e8c6","model_info":{"contextWindow":"32K","parameters":"7.25b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["7b"],
-      "pulls": "595.8K",
-      "pulls_approx": 595800,
+      "pulls": "596.2K",
+      "pulls_approx": 596200,
       "updated": "2 years ago",
       "updated_at": "2024-07-16T17:04:00Z"
     },
@@ -8740,8 +8740,8 @@
         {"tag":"22b-preview-instruct-fp16","size":"44GB","digest":"7f6010e2ba0f","model_info":{"contextWindow":"4K","parameters":"22.1b","quantization":"F16","arch":"solar","shape":{"arch":"solar","block_count":64,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":10,"rope.dimension_count":128}}}
       ],
       "params": ["22b"],
-      "pulls": "594.2K",
-      "pulls_approx": 594200,
+      "pulls": "594.4K",
+      "pulls_approx": 594400,
       "updated": "2 years ago",
       "updated_at": "2024-09-18T22:27:00Z"
     },
@@ -8769,8 +8769,8 @@
         {"tag":"7b-s-cl-fp16","size":"13GB","digest":"859e1ae4f566","model_info":{"contextWindow":"16K","parameters":"6.74b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}}
       ],
       "params": ["7b"],
-      "pulls": "591K",
-      "pulls_approx": 591000,
+      "pulls": "591.3K",
+      "pulls_approx": 591300,
       "updated": "2 years ago",
       "updated_at": "2023-12-05T23:59:00Z"
     },
@@ -8798,8 +8798,8 @@
         {"tag":"7b-v1-fp16","size":"14GB","digest":"2da08fbc17f3","model_info":{"contextWindow":"32K","parameters":"7.24b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["7b"],
-      "pulls": "577K",
-      "pulls_approx": 577000,
+      "pulls": "577.3K",
+      "pulls_approx": 577300,
       "updated": "2 years ago",
       "updated_at": "2023-12-29T22:06:00Z"
     },
@@ -8826,8 +8826,8 @@
         {"tag":"3b-fp16","size":"5.6GB","digest":"2d27f99af6a5","model_info":{"contextWindow":"4K","parameters":"2.8b","quantization":"F32","arch":"stablelm","shape":{"arch":"stablelm","block_count":32,"embedding_length":2560,"context_length":4096,"attention.head_count":32,"rope.dimension_count":20}}}
       ],
       "params": ["3b"],
-      "pulls": "575K",
-      "pulls_approx": 575000,
+      "pulls": "575.5K",
+      "pulls_approx": 575500,
       "updated": "2 years ago",
       "updated_at": "2023-12-27T20:51:00Z"
     },
@@ -8854,8 +8854,8 @@
         {"tag":"11b-fp16","size":"22GB","digest":"1f71755ad500","model_info":{"contextWindow":"2K","parameters":"11.1b","quantization":"F16","arch":"falcon","shape":{"arch":"falcon","block_count":60,"embedding_length":4096,"context_length":2048,"attention.head_count":32,"attention.head_count_kv":8}}}
       ],
       "params": ["11b"],
-      "pulls": "573.4K",
-      "pulls_approx": 573400,
+      "pulls": "573.7K",
+      "pulls_approx": 573700,
       "updated": "2 years ago",
       "updated_at": "2024-05-14T01:46:00Z"
     },
@@ -8883,8 +8883,8 @@
         {"tag":"8x7b-v1-fp16","size":"93GB","digest":"2fcdc0b6a3a1","model_info":{"contextWindow":"32K","parameters":"46.7b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["8x7b"],
-      "pulls": "572.9K",
-      "pulls_approx": 572900,
+      "pulls": "573.2K",
+      "pulls_approx": 573200,
       "updated": "2 years ago",
       "updated_at": "2023-12-29T03:35:00Z"
     },
@@ -8911,8 +8911,8 @@
         {"tag":"7b-fp16","size":"15GB","digest":"3fa94947d3bb","model_info":{"contextWindow":"32K","parameters":"7.74b","quantization":"F16","arch":"internlm2","shape":{"arch":"internlm2","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8}}}
       ],
       "params": ["7b"],
-      "pulls": "566.6K",
-      "pulls_approx": 566600,
+      "pulls": "567K",
+      "pulls_approx": 567000,
       "updated": "2 years ago",
       "updated_at": "2024-09-18T18:29:00Z"
     },
@@ -8939,8 +8939,8 @@
         {"tag":"7b-fp16","size":"13GB","digest":"542d129a0ebd","model_info":{"contextWindow":"16K","parameters":"6.74b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":32,"rope.dimension_count":128}}}
       ],
       "params": ["7b"],
-      "pulls": "561.9K",
-      "pulls_approx": 561900,
+      "pulls": "562.2K",
+      "pulls_approx": 562200,
       "updated": "2 years ago",
       "updated_at": "2024-01-29T23:52:00Z"
     },
@@ -8967,8 +8967,8 @@
         {"tag":"70b-fp16","size":"141GB","digest":"060676f6564d","model_info":{"contextWindow":"8K","parameters":"70.6b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":80,"embedding_length":8192,"context_length":8192,"attention.head_count":64,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["tools","70b"],
-      "pulls": "558K",
-      "pulls_approx": 558000,
+      "pulls": "558.3K",
+      "pulls_approx": 558300,
       "updated": "2 years ago",
       "updated_at": "2024-07-18T16:39:00Z"
     },
@@ -8995,8 +8995,8 @@
         {"tag":"7b-v0.1-fp16","size":"14GB","digest":"a6c59d49e2a9","model_info":{"contextWindow":"32K","parameters":"7.24b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["7b"],
-      "pulls": "556.7K",
-      "pulls_approx": 556700,
+      "pulls": "556.9K",
+      "pulls_approx": 556900,
       "updated": "3 years ago",
       "updated_at": "2023-11-02T22:27:00Z"
     },
@@ -9006,8 +9006,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "551.4K",
-      "pulls_approx": 551400,
+      "pulls": "551.7K",
+      "pulls_approx": 551700,
       "updated": "6 months ago",
       "updated_at": "2026-06-01T01:34:00Z",
       "cloud": true,
@@ -9036,8 +9036,8 @@
         {"tag":"13b-fp16","size":"26GB","digest":"cc8594c08ee8","model_info":{"contextWindow":"2K","parameters":"13b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":2048,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}}
       ],
       "params": ["13b"],
-      "pulls": "550K",
-      "pulls_approx": 550000,
+      "pulls": "550.3K",
+      "pulls_approx": 550300,
       "updated": "3 years ago",
       "updated_at": "2023-10-28T19:41:00Z"
     },
@@ -9052,8 +9052,8 @@
         {"tag":"8b-instruct-fp16","size":"17GB","digest":"cf0061bce5f2","model_info":{"contextWindow":"32K","parameters":"8.31b","quantization":"F16","arch":"gemma3","shape":{"arch":"gemma3","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"attention.sliding_window":32768}}}
       ],
       "params": ["tools","8b"],
-      "pulls": "546.3K",
-      "pulls_approx": 546300,
+      "pulls": "546.6K",
+      "pulls_approx": 546600,
       "updated": "11 months ago",
       "updated_at": "2025-12-09T07:48:00Z"
     },
@@ -9080,8 +9080,8 @@
         {"tag":"13b-fp16","size":"26GB","digest":"950e73357fe8","model_info":{"contextWindow":"4K","parameters":"13b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":40,"embedding_length":5120,"context_length":4096,"attention.head_count":40,"attention.head_count_kv":40,"rope.dimension_count":128}}}
       ],
       "params": ["13b"],
-      "pulls": "542.4K",
-      "pulls_approx": 542400,
+      "pulls": "542.6K",
+      "pulls_approx": 542600,
       "updated": "3 years ago",
       "updated_at": "2023-10-29T07:52:00Z"
     },
@@ -9091,8 +9091,8 @@
       "tags": [
       ],
       "params": ["tools","thinking","cloud"],
-      "pulls": "535K",
-      "pulls_approx": 535000,
+      "pulls": "535.7K",
+      "pulls_approx": 535700,
       "updated": "3 months ago",
       "updated_at": "2026-08-13T15:00:00Z",
       "cloud": true,
@@ -9120,8 +9120,8 @@
         {"tag":"34b-v0.1-fp16","size":"67GB","digest":"1500811547ff","model_info":{"contextWindow":"16K","parameters":"33.7b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":48,"embedding_length":8192,"context_length":16384,"attention.head_count":64,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["34b"],
-      "pulls": "534.9K",
-      "pulls_approx": 534900,
+      "pulls": "535.2K",
+      "pulls_approx": 535200,
       "updated": "3 years ago",
       "updated_at": "2023-10-29T10:48:00Z"
     },
@@ -9131,8 +9131,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "525.5K",
-      "pulls_approx": 525500,
+      "pulls": "525.9K",
+      "pulls_approx": 525900,
       "updated": "7 months ago",
       "updated_at": "2026-04-20T20:09:00Z",
       "cloud": true,
@@ -9160,8 +9160,8 @@
         {"tag":"120b-fp16","size":"236GB","digest":"f228bd4ec83c","model_info":{"contextWindow":"4K","parameters":"118b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":137,"embedding_length":8192,"context_length":4096,"attention.head_count":64,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": [],
-      "pulls": "520.7K",
-      "pulls_approx": 520700,
+      "pulls": "521.6K",
+      "pulls_approx": 521600,
       "updated": "3 years ago",
       "updated_at": "2023-11-17T21:54:00Z"
     },
@@ -9174,8 +9174,8 @@
         {"tag":"568m-l-fp16","size":"1.2GB","digest":"5de93a84837d","model_info":{"contextWindow":"8K","parameters":"567m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":24,"embedding_length":1024,"context_length":8192,"attention.head_count":16}}}
       ],
       "params": ["embedding","568m"],
-      "pulls": "517.5K",
-      "pulls_approx": 517500,
+      "pulls": "518K",
+      "pulls_approx": 518000,
       "updated": "1 year ago",
       "updated_at": "2024-12-04T23:57:00Z"
     },
@@ -9191,8 +9191,8 @@
         {"tag":"122b-q4_K_M","size":"77GB","digest":"f1e64af05b7d","model_info":{"contextWindow":"256K","parameters":"125b","quantization":"Q4_K_M","arch":"qwen35moe","projector":{"arch":"clip","parameters":"451m","quantization":"BF16"},"shape":{"arch":"qwen35moe","block_count":49,"embedding_length":3072,"context_length":262144,"attention.head_count":32,"attention.head_count_kv":2,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","tools","thinking","9b","35b","122b","397b"],
-      "pulls": "515.1K",
-      "pulls_approx": 515100,
+      "pulls": "516.1K",
+      "pulls_approx": 516100,
       "updated": "1 month ago",
       "updated_at": "2026-10-20T13:50:00Z"
     },
@@ -9211,8 +9211,8 @@
         {"tag":"27b-it-bf16","size":"55GB","digest":"8b473b4cb2df","model_info":{"contextWindow":"128K","parameters":"27.4b","quantization":"F16","arch":"gemma3","shape":{"arch":"gemma3","block_count":62,"embedding_length":5376,"context_length":131072,"attention.head_count":32,"attention.head_count_kv":16,"attention.key_length":128,"attention.sliding_window":1024}}}
       ],
       "params": ["vision","4b","27b"],
-      "pulls": "507.5K",
-      "pulls_approx": 507500,
+      "pulls": "508.1K",
+      "pulls_approx": 508100,
       "updated": "7 months ago",
       "updated_at": "2026-04-16T00:08:00Z"
     },
@@ -9237,8 +9237,8 @@
         {"tag":"32b-think-fp16","size":"64GB","digest":"19507f95f179","model_info":{"contextWindow":"64K","parameters":"32.2b","quantization":"F16","arch":"olmo3","shape":{"arch":"olmo3","block_count":64,"embedding_length":5120,"context_length":65536,"attention.head_count":40,"attention.head_count_kv":8,"attention.sliding_window":4096}}}
       ],
       "params": ["tools","thinking","7b","32b"],
-      "pulls": "499.1K",
-      "pulls_approx": 499100,
+      "pulls": "499.5K",
+      "pulls_approx": 499500,
       "updated": "11 months ago",
       "updated_at": "2025-12-16T05:55:00Z"
     },
@@ -9257,8 +9257,8 @@
         {"tag":"8b-instruct-fp16","size":"16GB","digest":"b9679f6ae759","model_info":{"contextWindow":"128K","parameters":"8.17b","quantization":"F16","arch":"granite","shape":{"arch":"granite","block_count":40,"embedding_length":4096,"context_length":131072,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["tools","2b","8b"],
-      "pulls": "493.4K",
-      "pulls_approx": 493400,
+      "pulls": "493.8K",
+      "pulls_approx": 493800,
       "updated": "1 year ago",
       "updated_at": "2025-02-26T05:48:00Z"
     },
@@ -9283,10 +9283,27 @@
         {"tag":"30b-bf16","size":"57GB","digest":"318fb1b9b816","model_info":{"contextWindow":"128K","parameters":"27.9b","quantization":"BF16","arch":"muse-glimmer","projector":{"arch":"clip","parameters":"1.92b","quantization":"Q4_K_M"},"shape":{"arch":"muse-glimmer","block_count":52,"embedding_length":6656,"context_length":131072,"attention.head_count":32,"attention.head_count_kv":2,"attention.key_length":128,"attention.sliding_window":2048}}}
       ],
       "params": ["vision","tools","thinking","30b"],
-      "pulls": "482.4K",
-      "pulls_approx": 482400,
+      "pulls": "483.5K",
+      "pulls_approx": 483500,
       "updated": "3 months ago",
       "updated_at": "2026-08-28T19:09:00Z"
+    },
+    {
+      "name": "granite-embedding",
+      "description": "The IBM Granite Embedding 30M and 278M models models are text-only dense biencoder embedding models, with 30M available in English only and 278M serving multilingual use cases.",
+      "tags": [
+        {"tag":"latest","size":"63MB","digest":"eb4c533ba6f7","model_info":{"contextWindow":"512","parameters":"30.1m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":6,"embedding_length":384,"context_length":512,"attention.head_count":12}}},
+        {"tag":"30m","size":"63MB","digest":"eb4c533ba6f7","model_info":{"contextWindow":"512","parameters":"30.1m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":6,"embedding_length":384,"context_length":512,"attention.head_count":12}}},
+        {"tag":"278m","size":"563MB","digest":"1a37926bf842","model_info":{"contextWindow":"512","parameters":"277m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":12,"embedding_length":768,"context_length":512,"attention.head_count":12}}},
+        {"tag":"30m-en","size":"63MB","digest":"eb4c533ba6f7","model_info":{"contextWindow":"512","parameters":"30.1m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":6,"embedding_length":384,"context_length":512,"attention.head_count":12}}},
+        {"tag":"30m-en-fp16","size":"63MB","digest":"eb4c533ba6f7","model_info":{"contextWindow":"512","parameters":"30.1m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":6,"embedding_length":384,"context_length":512,"attention.head_count":12}}},
+        {"tag":"278m-fp16","size":"563MB","digest":"1a37926bf842","model_info":{"contextWindow":"512","parameters":"277m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":12,"embedding_length":768,"context_length":512,"attention.head_count":12}}}
+      ],
+      "params": ["embedding","30m","278m"],
+      "pulls": "451.5K",
+      "pulls_approx": 451500,
+      "updated": "1 year ago",
+      "updated_at": "2024-12-18T04:11:00Z"
     },
     {
       "name": "sailor2",
@@ -9307,27 +9324,10 @@
         {"tag":"20b-chat-fp16","size":"38GB","digest":"d1455f557fbd","model_info":{"contextWindow":"32K","parameters":"19.2b","quantization":"F16","arch":"qwen2","shape":{"arch":"qwen2","block_count":64,"embedding_length":5120,"context_length":32768,"attention.head_count":40,"attention.head_count_kv":8}}}
       ],
       "params": ["1b","8b","20b"],
-      "pulls": "451.1K",
-      "pulls_approx": 451100,
+      "pulls": "451.4K",
+      "pulls_approx": 451400,
       "updated": "1 year ago",
       "updated_at": "2024-12-04T08:10:00Z"
-    },
-    {
-      "name": "granite-embedding",
-      "description": "The IBM Granite Embedding 30M and 278M models models are text-only dense biencoder embedding models, with 30M available in English only and 278M serving multilingual use cases.",
-      "tags": [
-        {"tag":"latest","size":"63MB","digest":"eb4c533ba6f7","model_info":{"contextWindow":"512","parameters":"30.1m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":6,"embedding_length":384,"context_length":512,"attention.head_count":12}}},
-        {"tag":"30m","size":"63MB","digest":"eb4c533ba6f7","model_info":{"contextWindow":"512","parameters":"30.1m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":6,"embedding_length":384,"context_length":512,"attention.head_count":12}}},
-        {"tag":"278m","size":"563MB","digest":"1a37926bf842","model_info":{"contextWindow":"512","parameters":"277m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":12,"embedding_length":768,"context_length":512,"attention.head_count":12}}},
-        {"tag":"30m-en","size":"63MB","digest":"eb4c533ba6f7","model_info":{"contextWindow":"512","parameters":"30.1m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":6,"embedding_length":384,"context_length":512,"attention.head_count":12}}},
-        {"tag":"30m-en-fp16","size":"63MB","digest":"eb4c533ba6f7","model_info":{"contextWindow":"512","parameters":"30.1m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":6,"embedding_length":384,"context_length":512,"attention.head_count":12}}},
-        {"tag":"278m-fp16","size":"563MB","digest":"1a37926bf842","model_info":{"contextWindow":"512","parameters":"277m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":12,"embedding_length":768,"context_length":512,"attention.head_count":12}}}
-      ],
-      "params": ["embedding","30m","278m"],
-      "pulls": "450.8K",
-      "pulls_approx": 450800,
-      "updated": "1 year ago",
-      "updated_at": "2024-12-18T04:11:00Z"
     },
     {
       "name": "mistral-medium-3.5",
@@ -9340,8 +9340,8 @@
         {"tag":"128b-bf16","size":"255GB","digest":"03b1ca2260f6","model_info":{"contextWindow":"256K","parameters":"128b","quantization":"F16","arch":"mistral3","shape":{"arch":"mistral3","block_count":88,"embedding_length":12288,"context_length":262144,"attention.head_count":96,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128}}}
       ],
       "params": ["vision","tools","thinking","128b"],
-      "pulls": "449.8K",
-      "pulls_approx": 449800,
+      "pulls": "450.2K",
+      "pulls_approx": 450200,
       "updated": "6 months ago",
       "updated_at": "2026-05-05T23:14:00Z"
     },
@@ -9360,8 +9360,8 @@
         {"tag":"671b-fp16","size":"1.3TB","digest":"eef5438a1488","model_info":{"contextWindow":"4K","parameters":"671b","quantization":"F16","arch":"deepseek2","shape":{"arch":"deepseek2","block_count":61,"embedding_length":7168,"context_length":163840,"attention.head_count":128,"attention.head_count_kv":128,"attention.key_length":192,"attention.kv_lora_rank":512,"rope.dimension_count":64}}}
       ],
       "params": ["70b","671b"],
-      "pulls": "445.5K",
-      "pulls_approx": 445500,
+      "pulls": "445.7K",
+      "pulls_approx": 445700,
       "updated": "1 year ago",
       "updated_at": "2025-02-21T15:28:00Z"
     },
@@ -9380,10 +9380,23 @@
         {"tag":"70b-fp16","size":"141GB","digest":"662b84aaedbb","model_info":{"contextWindow":"128K","parameters":"70.6b","quantization":"F16","arch":"llama","shape":{"arch":"llama","block_count":80,"embedding_length":8192,"context_length":131072,"attention.head_count":64,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["8b","70b"],
-      "pulls": "438.4K",
-      "pulls_approx": 438400,
+      "pulls": "438.7K",
+      "pulls_approx": 438700,
       "updated": "1 year ago",
       "updated_at": "2024-12-21T03:58:00Z"
+    },
+    {
+      "name": "glm-5.3",
+      "description": "Z.ai's flagship model and the most capable open-weights model for coding, with major gains on long-horizon agentic tasks.",
+      "tags": [
+      ],
+      "params": ["tools","thinking","cloud"],
+      "pulls": "415.3K",
+      "pulls_approx": 415300,
+      "updated": "3 months ago",
+      "updated_at": "2026-08-28T15:00:00Z",
+      "cloud": true,
+      "cloud_tags": ["cloud"]
     },
     {
       "name": "dbrx",
@@ -9398,8 +9411,8 @@
         {"tag":"132b-instruct-fp16","size":"263GB","digest":"2bacc27fc29a","model_info":{"contextWindow":"32K","parameters":"132b","quantization":"F16","arch":"dbrx","shape":{"arch":"dbrx","block_count":40,"embedding_length":6144,"context_length":32768,"attention.head_count":48,"attention.head_count_kv":8}}}
       ],
       "params": ["132b"],
-      "pulls": "395.3K",
-      "pulls_approx": 395300,
+      "pulls": "395.6K",
+      "pulls_approx": 395600,
       "updated": "2 years ago",
       "updated_at": "2024-04-16T04:18:00Z"
     },
@@ -9419,23 +9432,10 @@
         {"tag":"24b-a2b-bf16","size":"48GB","digest":"92403fbc4a1f","model_info":{"contextWindow":"128K","parameters":"24b","quantization":"BF16","arch":"lfm2moe","shape":{"arch":"lfm2moe","block_count":40,"embedding_length":2048,"context_length":131072,"attention.head_count":32}}}
       ],
       "params": ["tools","thinking","8b","24b"],
-      "pulls": "392.5K",
-      "pulls_approx": 392500,
+      "pulls": "393.6K",
+      "pulls_approx": 393600,
       "updated": "1 month ago",
       "updated_at": "2026-10-15T06:20:00Z"
-    },
-    {
-      "name": "glm-5.2",
-      "description": "GLM-5.2 is Z.ai’s flagship model for the era of long-horizon tasks.",
-      "tags": [
-      ],
-      "params": ["tools","thinking","cloud"],
-      "pulls": "392.4K",
-      "pulls_approx": 392400,
-      "updated": "5 months ago",
-      "updated_at": "2026-06-16T17:39:00Z",
-      "cloud": true,
-      "cloud_tags": ["cloud"]
     },
     {
       "name": "devstral-2",
@@ -9448,21 +9448,21 @@
         {"tag":"123b-instruct-2512-fp16","size":"250GB","digest":"cf00a0f4d980","model_info":{"contextWindow":"256K","parameters":"125b","quantization":"F16","arch":"mistral3","shape":{"arch":"mistral3","block_count":88,"embedding_length":12288,"context_length":262144,"attention.head_count":96,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128}}}
       ],
       "params": ["tools","123b"],
-      "pulls": "392.3K",
-      "pulls_approx": 392300,
+      "pulls": "392.7K",
+      "pulls_approx": 392700,
       "updated": "11 months ago",
       "updated_at": "2025-12-12T01:21:00Z"
     },
     {
-      "name": "glm-5.3",
-      "description": "Z.ai's flagship model and the most capable open-weights model for coding, with major gains on long-horizon agentic tasks.",
+      "name": "glm-5.2",
+      "description": "GLM-5.2 is Z.ai’s flagship model for the era of long-horizon tasks.",
       "tags": [
       ],
       "params": ["tools","thinking","cloud"],
-      "pulls": "385.6K",
-      "pulls_approx": 385600,
-      "updated": "3 months ago",
-      "updated_at": "2026-08-28T15:00:00Z",
+      "pulls": "392.6K",
+      "pulls_approx": 392600,
+      "updated": "5 months ago",
+      "updated_at": "2026-06-16T17:39:00Z",
       "cloud": true,
       "cloud_tags": ["cloud"]
     },
@@ -9477,8 +9477,8 @@
         {"tag":"7b-12-2024-fp16","size":"16GB","digest":"3a3e860e0901","model_info":{"contextWindow":"8K","parameters":"8.03b","quantization":"F16","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":8192,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}}
       ],
       "params": ["tools","7b"],
-      "pulls": "366.1K",
-      "pulls_approx": 366100,
+      "pulls": "366.5K",
+      "pulls_approx": 366500,
       "updated": "1 year ago",
       "updated_at": "2025-01-16T22:27:00Z"
     },
@@ -9498,8 +9498,8 @@
         {"tag":"8b-fp16","size":"16GB","digest":"d9ecead6310d","model_info":{"contextWindow":"8K","parameters":"8.17b","quantization":"F16","arch":"granite","shape":{"arch":"granite","block_count":40,"embedding_length":4096,"context_length":8192,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["2b","8b"],
-      "pulls": "364K",
-      "pulls_approx": 364000,
+      "pulls": "364.2K",
+      "pulls_approx": 364200,
       "updated": "2 years ago",
       "updated_at": "2024-11-19T23:33:00Z"
     },
@@ -9516,8 +9516,8 @@
         {"tag":"40b-1023-q8_0","size":"44GB","digest":"d811415ed9a6","model_info":{"contextWindow":"2K","parameters":"41.8b","quantization":"Q8_0","arch":"falcon","shape":{"arch":"falcon","block_count":60,"embedding_length":8192,"context_length":2048,"attention.head_count":128,"attention.head_count_kv":8}}}
       ],
       "params": ["40b"],
-      "pulls": "359.9K",
-      "pulls_approx": 359900,
+      "pulls": "360.3K",
+      "pulls_approx": 360300,
       "updated": "3 years ago",
       "updated_at": "2023-11-19T13:58:00Z"
     },
@@ -9576,8 +9576,8 @@
         {"tag":"30b-bf16","size":"45GB","digest":"cdffb12cc8f4","model_info":{"contextWindow":"128K","parameters":"22.4b","quantization":"BF16","arch":"granite","shape":{"arch":"granite","block_count":64,"embedding_length":4096,"context_length":131072,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["3b","8b","30b"],
-      "pulls": "343.4K",
-      "pulls_approx": 343400,
+      "pulls": "345.2K",
+      "pulls_approx": 345200,
       "updated": "3 months ago",
       "updated_at": "2026-08-27T21:41:00Z"
     },
@@ -9592,8 +9592,8 @@
         {"tag":"3.8b-fp16","size":"7.7GB","digest":"591788476176","model_info":{"contextWindow":"4K","parameters":"3.84b","quantization":"F16","arch":"phi3","shape":{"arch":"phi3","block_count":32,"embedding_length":3072,"context_length":131072,"attention.head_count":24,"attention.head_count_kv":8,"rope.dimension_count":96,"attention.sliding_window":262144}}}
       ],
       "params": ["3.8b"],
-      "pulls": "340K",
-      "pulls_approx": 340000,
+      "pulls": "340.3K",
+      "pulls_approx": 340300,
       "updated": "1 year ago",
       "updated_at": "2025-05-01T03:53:00Z"
     },
@@ -9613,8 +9613,8 @@
         {"tag":"32b-think-fp16","size":"64GB","digest":"3ce9adcd167e","model_info":{"contextWindow":"64K","parameters":"32.2b","quantization":"F16","arch":"olmo3","shape":{"arch":"olmo3","block_count":64,"embedding_length":5120,"context_length":65536,"attention.head_count":40,"attention.head_count_kv":8,"attention.sliding_window":4096}}}
       ],
       "params": ["tools","thinking","32b"],
-      "pulls": "329K",
-      "pulls_approx": 329000,
+      "pulls": "329.3K",
+      "pulls_approx": 329300,
       "updated": "11 months ago",
       "updated_at": "2025-12-16T05:56:00Z"
     },
@@ -9631,8 +9631,8 @@
         {"tag":"236b-q8_0","size":"251GB","digest":"481aed89b609","model_info":{"contextWindow":"4K","parameters":"236b","quantization":"Q8_0","arch":"deepseek2","shape":{"arch":"deepseek2","block_count":60,"embedding_length":5120,"context_length":163840,"attention.head_count":128,"attention.head_count_kv":128,"attention.key_length":192,"attention.kv_lora_rank":512,"rope.dimension_count":64}}}
       ],
       "params": ["236b"],
-      "pulls": "321.2K",
-      "pulls_approx": 321200,
+      "pulls": "321.5K",
+      "pulls_approx": 321500,
       "updated": "2 years ago",
       "updated_at": "2024-09-11T19:31:00Z"
     },
@@ -9645,8 +9645,8 @@
         {"tag":"335m-en-v1.5-fp16","size":"671MB","digest":"b3d71c928059","model_info":{"contextWindow":"512","parameters":"334m","quantization":"F16","arch":"bert","shape":{"arch":"bert","block_count":24,"embedding_length":1024,"context_length":512,"attention.head_count":16}}}
       ],
       "params": ["embedding","335m"],
-      "pulls": "315.9K",
-      "pulls_approx": 315900,
+      "pulls": "316.3K",
+      "pulls_approx": 316300,
       "updated": "2 years ago",
       "updated_at": "2024-08-07T00:04:00Z"
     },
@@ -9656,8 +9656,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "309.3K",
-      "pulls_approx": 309300,
+      "pulls": "310.5K",
+      "pulls_approx": 310500,
       "updated": "1 month ago",
       "updated_at": "2026-10-17T10:00:00Z",
       "cloud": true,
@@ -9674,8 +9674,8 @@
         {"tag":"3b-preview-fp16","size":"6.8GB","digest":"71cf19d4f87a","model_info":{"contextWindow":"32K","parameters":"3.4b","quantization":"F16","arch":"qwen2","shape":{"arch":"qwen2","block_count":36,"embedding_length":2048,"context_length":32768,"attention.head_count":16,"attention.head_count_kv":2}}}
       ],
       "params": ["3b"],
-      "pulls": "285.9K",
-      "pulls_approx": 285900,
+      "pulls": "286.2K",
+      "pulls_approx": 286200,
       "updated": "1 year ago",
       "updated_at": "2024-12-30T21:33:00Z"
     },
@@ -9691,8 +9691,8 @@
         {"tag":"125b-mlx","size":"105GB","digest":"5fcb32f20cb4","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["vision","tools","thinking"],
-      "pulls": "272.6K",
-      "pulls_approx": 272600,
+      "pulls": "273.1K",
+      "pulls_approx": 273100,
       "updated": "2 weeks ago",
       "updated_at": "2026-11-09T23:57:00Z"
     },
@@ -9702,8 +9702,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "271.5K",
-      "pulls_approx": 271500,
+      "pulls": "271.8K",
+      "pulls_approx": 271800,
       "updated": "5 months ago",
       "updated_at": "2026-06-13T00:26:00Z",
       "cloud": true,
@@ -9720,8 +9720,8 @@
         {"tag":"111b-03-2025-fp16","size":"222GB","digest":"5d5425f22323","model_info":{"contextWindow":"16K","parameters":"111b","quantization":"F16","arch":"cohere2","shape":{"arch":"cohere2","block_count":64,"embedding_length":12288,"context_length":16384,"attention.head_count":96,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}}
       ],
       "params": ["tools","111b"],
-      "pulls": "258.2K",
-      "pulls_approx": 258200,
+      "pulls": "258.5K",
+      "pulls_approx": 258500,
       "updated": "1 year ago",
       "updated_at": "2025-03-13T12:39:00Z"
     },
@@ -9736,8 +9736,8 @@
         {"tag":"671b-fp16","size":"1.3TB","digest":"743a587e4577","model_info":{"contextWindow":"160K","parameters":"671b","quantization":"F16","arch":"deepseek2","shape":{"arch":"deepseek2","block_count":61,"embedding_length":7168,"context_length":163840,"attention.head_count":128,"attention.head_count_kv":1,"attention.key_length":576,"attention.key_length_mla":192,"attention.kv_lora_rank":512,"rope.dimension_count":64}}}
       ],
       "params": ["671b"],
-      "pulls": "251.6K",
-      "pulls_approx": 251600,
+      "pulls": "252.1K",
+      "pulls_approx": 252100,
       "updated": "1 year ago",
       "updated_at": "2025-11-19T18:22:00Z"
     },
@@ -9752,8 +9752,8 @@
         {"tag":"4b-it-bf16","size":"8.6GB","digest":"32f17fbd85fe","model_info":{"contextWindow":"128K","parameters":"4.3b","quantization":"F16","arch":"gemma3","shape":{"arch":"gemma3","block_count":34,"embedding_length":2560,"context_length":131072,"attention.head_count":8,"attention.head_count_kv":4,"attention.key_length":256,"attention.sliding_window":1024}}}
       ],
       "params": ["vision","4b"],
-      "pulls": "247K",
-      "pulls_approx": 247000,
+      "pulls": "247.5K",
+      "pulls_approx": 247500,
       "updated": "7 months ago",
       "updated_at": "2026-04-16T00:04:00Z"
     },
@@ -9763,8 +9763,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "246.5K",
-      "pulls_approx": 246500,
+      "pulls": "247.3K",
+      "pulls_approx": 247300,
       "updated": "3 months ago",
       "updated_at": "2026-08-26T14:00:00Z",
       "cloud": true,
@@ -9781,8 +9781,8 @@
         {"tag":"7b-fp16","size":"15GB","digest":"c911a6aaee29","model_info":{"contextWindow":"32K","parameters":"7.62b","quantization":"F16","arch":"qwen2","shape":{"arch":"qwen2","block_count":28,"embedding_length":3584,"context_length":32768,"attention.head_count":28,"attention.head_count_kv":4}}}
       ],
       "params": ["7b"],
-      "pulls": "236.7K",
-      "pulls_approx": 236700,
+      "pulls": "237K",
+      "pulls_approx": 237000,
       "updated": "1 year ago",
       "updated_at": "2024-12-04T08:14:00Z"
     },
@@ -9796,8 +9796,8 @@
         {"tag":"270m-it-fp16","size":"552MB","digest":"ce6e8a1097cd","model_info":{"contextWindow":"32K","parameters":"268m","quantization":"F16","arch":"gemma3","shape":{"arch":"gemma3","block_count":18,"embedding_length":640,"context_length":32768,"attention.head_count":4,"attention.head_count_kv":1,"attention.key_length":256,"attention.sliding_window":512}}}
       ],
       "params": ["tools","270m"],
-      "pulls": "236.2K",
-      "pulls_approx": 236200,
+      "pulls": "236.7K",
+      "pulls_approx": 236700,
       "updated": "11 months ago",
       "updated_at": "2025-12-18T07:03:00Z"
     },
@@ -9816,26 +9816,10 @@
         {"tag":"27b-q2_0","size":"8.3GB","digest":"f3c4f4208659","model_info":{"contextWindow":"256K","parameters":"26.9b","quantization":"(!unknown_file_type 41!)","arch":"qwen35","projector":{"arch":"clip","parameters":"461m","quantization":"Q8_0"},"shape":{"arch":"qwen35","block_count":64,"embedding_length":5120,"context_length":262144,"attention.head_count":24,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","tools","thinking","2b","4b","9b","27b"],
-      "pulls": "232K",
-      "pulls_approx": 232000,
+      "pulls": "234.1K",
+      "pulls_approx": 234100,
       "updated": "1 month ago",
       "updated_at": "2026-10-16T14:53:00Z"
-    },
-    {
-      "name": "command-r7b-arabic",
-      "description": "A new state-of-the-art version of the lightweight Command R7B model that excels in advanced Arabic language capabilities for enterprises in the Middle East and Northern Africa.",
-      "tags": [
-        {"tag":"latest","size":"5.1GB","digest":"4bbe3353e56a","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"Q4_K_M","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}},
-        {"tag":"7b","size":"5.1GB","digest":"4bbe3353e56a","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"Q4_K_M","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}},
-        {"tag":"7b-02-2025-q4_K_M","size":"5.1GB","digest":"4bbe3353e56a","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"Q4_K_M","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}},
-        {"tag":"7b-02-2025-q8_0","size":"8.5GB","digest":"74737d27f74e","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"Q8_0","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}},
-        {"tag":"7b-02-2025-fp16","size":"16GB","digest":"23f512f126d9","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"F16","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}}
-      ],
-      "params": ["tools","7b"],
-      "pulls": "221.9K",
-      "pulls_approx": 221900,
-      "updated": "1 year ago",
-      "updated_at": "2025-02-28T21:28:00Z"
     },
     {
       "name": "embeddinggemma-2",
@@ -9864,10 +9848,26 @@
         {"tag":"740m-bf16","size":"1.5GB","digest":"54d809644cd8","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["vision","embedding","audio","270m","440m","570m","740m"],
-      "pulls": "220.2K",
-      "pulls_approx": 220200,
+      "pulls": "222.5K",
+      "pulls_approx": 222500,
       "updated": "1 month ago",
       "updated_at": "2026-10-15T05:40:00Z"
+    },
+    {
+      "name": "command-r7b-arabic",
+      "description": "A new state-of-the-art version of the lightweight Command R7B model that excels in advanced Arabic language capabilities for enterprises in the Middle East and Northern Africa.",
+      "tags": [
+        {"tag":"latest","size":"5.1GB","digest":"4bbe3353e56a","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"Q4_K_M","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}},
+        {"tag":"7b","size":"5.1GB","digest":"4bbe3353e56a","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"Q4_K_M","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}},
+        {"tag":"7b-02-2025-q4_K_M","size":"5.1GB","digest":"4bbe3353e56a","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"Q4_K_M","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}},
+        {"tag":"7b-02-2025-q8_0","size":"8.5GB","digest":"74737d27f74e","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"Q8_0","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}},
+        {"tag":"7b-02-2025-fp16","size":"16GB","digest":"23f512f126d9","model_info":{"contextWindow":"16K","parameters":"8.03b","quantization":"F16","arch":"cohere2","shape":{"arch":"cohere2","block_count":32,"embedding_length":4096,"context_length":16384,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":4096}}}
+      ],
+      "params": ["tools","7b"],
+      "pulls": "222.1K",
+      "pulls_approx": 222100,
+      "updated": "1 year ago",
+      "updated_at": "2025-02-28T21:28:00Z"
     },
     {
       "name": "laguna-s-2.1",
@@ -9883,8 +9883,8 @@
         {"tag":"mlx-bf16","size":"237GB","digest":"b5f23d44f7ed","model_info":{"contextWindow":"1M","parameters":"","quantization":""}}
       ],
       "params": ["tools","thinking"],
-      "pulls": "209.6K",
-      "pulls_approx": 209600,
+      "pulls": "210.2K",
+      "pulls_approx": 210200,
       "updated": "3 months ago",
       "updated_at": "2026-08-28T18:53:00Z"
     },
@@ -9907,8 +9907,8 @@
         {"tag":"4b-bf16","size":"8.7GB","digest":"4eb03a01d788","model_info":{"contextWindow":"256K","parameters":"4.33b","quantization":"BF16","arch":"qwen35","shape":{"arch":"qwen35","block_count":33,"embedding_length":2560,"context_length":262144,"attention.head_count":16,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["tools","decision","thinking","0.8b","4b"],
-      "pulls": "194.5K",
-      "pulls_approx": 194500,
+      "pulls": "195.5K",
+      "pulls_approx": 195500,
       "updated": "1 month ago",
       "updated_at": "2026-10-14T02:24:00Z"
     },
@@ -9927,8 +9927,8 @@
         {"tag":"30b-mlx","size":"18GB","digest":"2bdd5dcdbf50","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["tools","thinking","30b"],
-      "pulls": "187.5K",
-      "pulls_approx": 187500,
+      "pulls": "188.1K",
+      "pulls_approx": 188100,
       "updated": "1 month ago",
       "updated_at": "2026-10-19T02:20:00Z"
     },
@@ -9941,10 +9941,25 @@
         {"tag":"120b","size":"65GB","digest":"45be44f7918a","model_info":{"contextWindow":"128K","parameters":"117b","quantization":"MXFP4","arch":"gptoss","shape":{"arch":"gptoss","block_count":36,"embedding_length":2880,"context_length":131072,"attention.head_count":64,"attention.head_count_kv":8,"attention.key_length":64,"attention.sliding_window":128}}}
       ],
       "params": ["tools","thinking","20b","120b"],
-      "pulls": "186.4K",
-      "pulls_approx": 186400,
+      "pulls": "186.7K",
+      "pulls_approx": 186700,
       "updated": "1 year ago",
       "updated_at": "2025-10-29T02:04:00Z"
+    },
+    {
+      "name": "inkling-2-mini",
+      "description": "Thinking Machines' small open-weights model: 26B parameters, 5.4B active, with looped layers for more computation per token.",
+      "tags": [
+        {"tag":"latest","size":"19GB - 20GB","digest":"6a6349e358df","model_info":{"contextWindow":"1M","parameters":"26.1b","quantization":"IQ4_NL","arch":"inkling2_loop","projector":{"arch":"clip","parameters":"318m","quantization":"BF16"}}},
+        {"tag":"26b-a5b","size":"19GB - 20GB","digest":"6a6349e358df","model_info":{"contextWindow":"1M","parameters":"26.1b","quantization":"IQ4_NL","arch":"inkling2_loop","projector":{"arch":"clip","parameters":"318m","quantization":"BF16"}}},
+        {"tag":"26b-a5b-nvfp4","size":"20GB","digest":"d183b1321cb5","model_info":{"contextWindow":"1M","parameters":"","quantization":""}},
+        {"tag":"26b-a5b-iq4_NL","size":"19GB","digest":"7a228e6f7e55","model_info":{"contextWindow":"1M","parameters":"26.1b","quantization":"IQ4_NL","arch":"inkling2_loop","projector":{"arch":"clip","parameters":"318m","quantization":"BF16"}}}
+      ],
+      "params": ["vision","tools","thinking"],
+      "pulls": "186.4K",
+      "pulls_approx": 186400,
+      "updated": "yesterday",
+      "updated_at": "2026-11-28T00:05:00Z"
     },
     {
       "name": "phonon",
@@ -9966,25 +9981,10 @@
         {"tag":"40m-pt","size":"125MB","digest":"c640b8b12b63","model_info":{"contextWindow":"8K","parameters":"","quantization":""}}
       ],
       "params": [],
-      "pulls": "179.4K",
-      "pulls_approx": 179400,
+      "pulls": "180.3K",
+      "pulls_approx": 180300,
       "updated": "1 month ago",
       "updated_at": "2026-10-24T17:45:00Z"
-    },
-    {
-      "name": "inkling-2-mini",
-      "description": "Thinking Machines' small open-weights model: 26B parameters, 5.4B active, with looped layers for more computation per token.",
-      "tags": [
-        {"tag":"latest","size":"19GB - 20GB","digest":"6a6349e358df","model_info":{"contextWindow":"1M","parameters":"26.1b","quantization":"IQ4_NL","arch":"inkling2_loop","projector":{"arch":"clip","parameters":"318m","quantization":"BF16"}}},
-        {"tag":"26b-a5b","size":"19GB - 20GB","digest":"6a6349e358df","model_info":{"contextWindow":"1M","parameters":"26.1b","quantization":"IQ4_NL","arch":"inkling2_loop","projector":{"arch":"clip","parameters":"318m","quantization":"BF16"}}},
-        {"tag":"26b-a5b-nvfp4","size":"20GB","digest":"d183b1321cb5","model_info":{"contextWindow":"1M","parameters":"","quantization":""}},
-        {"tag":"26b-a5b-iq4_NL","size":"19GB","digest":"7a228e6f7e55","model_info":{"contextWindow":"1M","parameters":"26.1b","quantization":"IQ4_NL","arch":"inkling2_loop","projector":{"arch":"clip","parameters":"318m","quantization":"BF16"}}}
-      ],
-      "params": ["vision","tools","thinking"],
-      "pulls": "172.6K",
-      "pulls_approx": 172600,
-      "updated": "yesterday",
-      "updated_at": "2026-11-28T00:05:00Z"
     },
     {
       "name": "ripple-preview",
@@ -9999,8 +9999,8 @@
         {"tag":"65b-bf16","size":"130GB - 138GB","digest":"69a90109eb59","model_info":{"contextWindow":"2M","parameters":"64.8b","quantization":"BF16","arch":"ricursive","shape":{"arch":"ricursive","block_count":80,"embedding_length":5120,"context_length":2097152,"attention.head_count":80,"attention.head_count_kv":8,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":1024}}}
       ],
       "params": ["tools","thinking","65b"],
-      "pulls": "168.6K",
-      "pulls_approx": 168600,
+      "pulls": "173.3K",
+      "pulls_approx": 173300,
       "updated": "2 weeks ago",
       "updated_at": "2026-11-09T23:18:00Z"
     },
@@ -10018,8 +10018,8 @@
         {"tag":"9b-q8_0","size":"10GB","digest":"37f7310de102","model_info":{"contextWindow":"256K","parameters":"8.95b","quantization":"Q8_0","arch":"qwen35","projector":{"arch":"clip","parameters":"456m","quantization":"BF16"},"shape":{"arch":"qwen35","block_count":32,"embedding_length":4096,"context_length":262144,"attention.head_count":16,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","tools","thinking","9b"],
-      "pulls": "167.7K",
-      "pulls_approx": 167700,
+      "pulls": "170K",
+      "pulls_approx": 170000,
       "updated": "3 weeks ago",
       "updated_at": "2026-11-03T16:14:00Z"
     },
@@ -10036,8 +10036,8 @@
         {"tag":"mlx-bf16","size":"68GB","digest":"989474a733e8","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["tools","thinking"],
-      "pulls": "167.4K",
-      "pulls_approx": 167400,
+      "pulls": "168K",
+      "pulls_approx": 168000,
       "updated": "2 months ago",
       "updated_at": "2026-08-31T20:58:00Z"
     },
@@ -10047,8 +10047,8 @@
       "tags": [
       ],
       "params": ["tools","thinking","cloud"],
-      "pulls": "161.5K",
-      "pulls_approx": 161500,
+      "pulls": "161.8K",
+      "pulls_approx": 161800,
       "updated": "5 months ago",
       "updated_at": "2026-06-04T00:00:00Z",
       "cloud": true,
@@ -10076,9 +10076,9 @@
         {"tag":"27b-q8_0","size":"30GB","digest":"bdde0a6212d6","model_info":{"contextWindow":"256K","parameters":"26.9b","quantization":"Q8_0","arch":"qwen35","projector":{"arch":"clip","parameters":"461m","quantization":"BF16"},"shape":{"arch":"qwen35","block_count":64,"embedding_length":5120,"context_length":262144,"attention.head_count":24,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","decision","2b","4b","9b","27b"],
-      "pulls": "143.8K",
-      "pulls_approx": 143800,
-      "updated": "4 weeks ago",
+      "pulls": "145.4K",
+      "pulls_approx": 145400,
+      "updated": "1 month ago",
       "updated_at": "2026-10-30T02:09:00Z"
     },
     {
@@ -10094,8 +10094,8 @@
         {"tag":"27b-q8_0","size":"30GB","digest":"b3d9f9fe2a55","model_info":{"contextWindow":"256K","parameters":"27b","quantization":"Q8_0","arch":"clef","projector":{"arch":"clip","parameters":"461m","quantization":"BF16"},"shape":{"arch":"clef","block_count":64,"embedding_length":5120,"context_length":262144,"attention.head_count":24,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","decision","cloud","27b"],
-      "pulls": "140.1K",
-      "pulls_approx": 140100,
+      "pulls": "141.3K",
+      "pulls_approx": 141300,
       "updated": "1 month ago",
       "updated_at": "2026-10-14T02:23:00Z",
       "cloud": true,
@@ -10112,8 +10112,8 @@
         {"tag":"2b-nvfp4","size":"1.3GB","digest":"c92a6f466917","model_info":{"contextWindow":"4K","parameters":"","quantization":""}}
       ],
       "params": ["decision","2b"],
-      "pulls": "138.9K",
-      "pulls_approx": 138900,
+      "pulls": "139.3K",
+      "pulls_approx": 139300,
       "updated": "1 month ago",
       "updated_at": "2026-10-13T02:56:00Z"
     },
@@ -10132,8 +10132,8 @@
         {"tag":"1.7b-bf16","size":"3.5GB","digest":"40476494244e","model_info":{"contextWindow":"256K","parameters":"1.73b","quantization":"BF16","arch":"lfm3","shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":262144,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}}
       ],
       "params": ["tools","thinking","1.7b"],
-      "pulls": "131.5K",
-      "pulls_approx": 131500,
+      "pulls": "132.8K",
+      "pulls_approx": 132800,
       "updated": "1 month ago",
       "updated_at": "2026-10-29T01:43:00Z"
     },
@@ -10143,8 +10143,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "129K",
-      "pulls_approx": 129000,
+      "pulls": "129.3K",
+      "pulls_approx": 129300,
       "updated": "4 months ago",
       "updated_at": "2026-07-27T15:53:00Z",
       "cloud": true,
@@ -10163,8 +10163,8 @@
         {"tag":"40b-a2b-qat-int4","size":"23GB","digest":"9891844f06a2","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["tools","thinking","40b"],
-      "pulls": "125.5K",
-      "pulls_approx": 125500,
+      "pulls": "126.4K",
+      "pulls_approx": 126400,
       "updated": "1 month ago",
       "updated_at": "2026-10-22T19:36:00Z"
     },
@@ -10182,8 +10182,8 @@
         {"tag":"9b-bf16","size":"18GB","digest":"8c5f1ee46d2b","model_info":{"contextWindow":"256K","parameters":"8.95b","quantization":"BF16","arch":"qwen35","shape":{"arch":"qwen35","block_count":32,"embedding_length":4096,"context_length":262144,"attention.head_count":16,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["tools","decision","thinking","9b"],
-      "pulls": "117.2K",
-      "pulls_approx": 117200,
+      "pulls": "117.7K",
+      "pulls_approx": 117700,
       "updated": "1 month ago",
       "updated_at": "2026-10-14T02:23:00Z"
     },
@@ -10206,9 +10206,9 @@
         {"tag":"f16","size":"2.6GB","digest":"82520258dab3","model_info":{"contextWindow":"256K","parameters":"752m","quantization":"F16","arch":"qwen35","projector":{"arch":"clip","parameters":"548m","quantization":"F16"},"shape":{"arch":"qwen35","block_count":24,"embedding_length":1024,"context_length":262144,"attention.head_count":8,"attention.head_count_kv":2,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","1b"],
-      "pulls": "113.5K",
-      "pulls_approx": 113500,
-      "updated": "5 months ago",
+      "pulls": "114.1K",
+      "pulls_approx": 114100,
+      "updated": "6 months ago",
       "updated_at": "2026-06-02T07:54:00Z"
     },
     {
@@ -10222,8 +10222,8 @@
         {"tag":"9b-q8_0","size":"11GB","digest":"73e026ff389b","model_info":{"contextWindow":"256K","parameters":"9.08b","quantization":"Q8_0","arch":"clef","projector":{"arch":"clip","parameters":"456m","quantization":"BF16"},"shape":{"arch":"clef","block_count":32,"embedding_length":4096,"context_length":262144,"attention.head_count":16,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","decision","9b"],
-      "pulls": "106.2K",
-      "pulls_approx": 106200,
+      "pulls": "106.8K",
+      "pulls_approx": 106800,
       "updated": "1 month ago",
       "updated_at": "2026-10-14T02:23:00Z"
     },
@@ -10240,8 +10240,8 @@
         {"tag":"mlx-bf16","size":"61GB","digest":"70520154ae45","model_info":{"contextWindow":"488K","parameters":"","quantization":""}}
       ],
       "params": ["tools","thinking"],
-      "pulls": "101.2K",
-      "pulls_approx": 101200,
+      "pulls": "101.6K",
+      "pulls_approx": 101600,
       "updated": "5 months ago",
       "updated_at": "2026-06-18T01:39:00Z"
     },
@@ -10258,29 +10258,10 @@
         {"tag":"3b-q8_0","size":"3.7GB","digest":"8c2d9ddae441","model_info":{"contextWindow":"32K","parameters":"2.7b","quantization":"Q8_0","arch":"lfm2","projector":{"arch":"clip","parameters":"426m","quantization":"BF16"},"shape":{"arch":"lfm2","block_count":30,"embedding_length":2048,"context_length":32768,"attention.head_count":32}}}
       ],
       "params": ["vision","decision","2b","3b"],
-      "pulls": "98K",
-      "pulls_approx": 98000,
+      "pulls": "98.8K",
+      "pulls_approx": 98800,
       "updated": "1 month ago",
       "updated_at": "2026-10-27T16:56:00Z"
-    },
-    {
-      "name": "lfm3-omni",
-      "description": "a single end-to-end model that understands text, images, video and audio, and answers in text and speech",
-      "tags": [
-        {"tag":"latest","size":"2.0GB - 2.4GB","digest":"b6e3243f2821","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"Q4_K_M","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}},
-        {"tag":"2b","size":"2.0GB - 2.4GB","digest":"b6e3243f2821","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"Q4_K_M","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}},
-        {"tag":"2b-mlx-bf16","size":"4.5GB","digest":"a3eb4ae57b32","model_info":{"contextWindow":"125K","parameters":"","quantization":""}},
-        {"tag":"2b-mxfp8","size":"3.1GB","digest":"6836661470a1","model_info":{"contextWindow":"125K","parameters":"","quantization":""}},
-        {"tag":"2b-nvfp4","size":"2.4GB","digest":"8c2f5a2d126d","model_info":{"contextWindow":"125K","parameters":"","quantization":""}},
-        {"tag":"2b-q4_K_M","size":"2.0GB","digest":"4c0ee9400634","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"Q4_K_M","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}},
-        {"tag":"2b-q8_0","size":"2.8GB","digest":"9d1124550b95","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"Q8_0","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}},
-        {"tag":"2b-bf16","size":"4.4GB","digest":"a70fbe8cf5a4","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"BF16","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}}
-      ],
-      "params": ["vision","tools","audio","2b"],
-      "pulls": "95K",
-      "pulls_approx": 95000,
-      "updated": "1 month ago",
-      "updated_at": "2026-10-29T01:59:00Z"
     },
     {
       "name": "nemotron-3.5-bolt",
@@ -10298,10 +10279,29 @@
         {"tag":"74b-a9b-iq2","size":"25GB","digest":"d6d3deeca271","model_info":{"contextWindow":"256K","parameters":"74b","quantization":"IQ2_XXS","arch":"nemotron_h_moe","projector":{"arch":"clip","parameters":"842m","quantization":"(!unknown_file_type 39!)"},"shape":{"arch":"nemotron_h_moe","block_count":88,"embedding_length":4096,"context_length":262144,"attention.head_count":32,"attention.key_length":128,"rope.dimension_count":128}}}
       ],
       "params": ["vision","tools","thinking","audio","e4b"],
-      "pulls": "92.6K",
-      "pulls_approx": 92600,
+      "pulls": "98.5K",
+      "pulls_approx": 98500,
       "updated": "1 month ago",
       "updated_at": "2026-10-23T21:18:00Z"
+    },
+    {
+      "name": "lfm3-omni",
+      "description": "a single end-to-end model that understands text, images, video and audio, and answers in text and speech",
+      "tags": [
+        {"tag":"latest","size":"2.0GB - 2.4GB","digest":"b6e3243f2821","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"Q4_K_M","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}},
+        {"tag":"2b","size":"2.0GB - 2.4GB","digest":"b6e3243f2821","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"Q4_K_M","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}},
+        {"tag":"2b-mlx-bf16","size":"4.5GB","digest":"a3eb4ae57b32","model_info":{"contextWindow":"125K","parameters":"","quantization":""}},
+        {"tag":"2b-mxfp8","size":"3.1GB","digest":"6836661470a1","model_info":{"contextWindow":"125K","parameters":"","quantization":""}},
+        {"tag":"2b-nvfp4","size":"2.4GB","digest":"8c2f5a2d126d","model_info":{"contextWindow":"125K","parameters":"","quantization":""}},
+        {"tag":"2b-q4_K_M","size":"2.0GB","digest":"4c0ee9400634","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"Q4_K_M","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}},
+        {"tag":"2b-q8_0","size":"2.8GB","digest":"9d1124550b95","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"Q8_0","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}},
+        {"tag":"2b-bf16","size":"4.4GB","digest":"a70fbe8cf5a4","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"BF16","arch":"lfm3","projector":{"arch":"clip","parameters":"475m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}}
+      ],
+      "params": ["vision","tools","audio","2b"],
+      "pulls": "95.8K",
+      "pulls_approx": 95800,
+      "updated": "1 month ago",
+      "updated_at": "2026-10-29T01:59:00Z"
     },
     {
       "name": "minicpm-v4.5",
@@ -10322,9 +10322,9 @@
         {"tag":"f16","size":"17GB","digest":"e8c96bb677b7","model_info":{"contextWindow":"40K","parameters":"8.19b","quantization":"F16","arch":"qwen3","projector":{"arch":"clip","parameters":"527m","quantization":"F16"},"shape":{"arch":"qwen3","block_count":36,"embedding_length":4096,"context_length":40960,"attention.head_count":32,"attention.head_count_kv":8,"attention.key_length":128}}}
       ],
       "params": ["vision","8b"],
-      "pulls": "87.3K",
-      "pulls_approx": 87300,
-      "updated": "5 months ago",
+      "pulls": "87.8K",
+      "pulls_approx": 87800,
+      "updated": "6 months ago",
       "updated_at": "2026-06-02T08:02:00Z"
     },
     {
@@ -10344,8 +10344,8 @@
         {"tag":"35b-nvfp4","size":"26GB","digest":"973a7b9bdf9f","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["vision","decision","9b","35b"],
-      "pulls": "85.5K",
-      "pulls_approx": 85500,
+      "pulls": "86.6K",
+      "pulls_approx": 86600,
       "updated": "3 weeks ago",
       "updated_at": "2026-11-04T23:26:00Z"
     },
@@ -10363,8 +10363,8 @@
         {"tag":"2b-nvfp4","size":"2.2GB","digest":"c8f8b36e4c26","model_info":{"contextWindow":"125K","parameters":"","quantization":""}}
       ],
       "params": ["vision","decision","audio","600m","2b"],
-      "pulls": "83.5K",
-      "pulls_approx": 83500,
+      "pulls": "84.2K",
+      "pulls_approx": 84200,
       "updated": "1 month ago",
       "updated_at": "2026-10-27T16:56:00Z"
     },
@@ -10374,8 +10374,8 @@
       "tags": [
       ],
       "params": ["tools","thinking","cloud"],
-      "pulls": "82.6K",
-      "pulls_approx": 82600,
+      "pulls": "82.9K",
+      "pulls_approx": 82900,
       "updated": "1 month ago",
       "updated_at": "2026-10-16T13:00:00Z",
       "cloud": true,
@@ -10396,8 +10396,8 @@
         {"tag":"2b-bf16","size":"3.8GB","digest":"dd69080d181a","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"BF16","arch":"lfm3","projector":{"arch":"clip","parameters":"189m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}}
       ],
       "params": ["vision","tools","thinking","2b"],
-      "pulls": "76.3K",
-      "pulls_approx": 76300,
+      "pulls": "77K",
+      "pulls_approx": 77000,
       "updated": "1 month ago",
       "updated_at": "2026-10-29T01:50:00Z"
     },
@@ -10412,8 +10412,8 @@
         {"tag":"4b-nvfp4","size":"4.6GB","digest":"fcf44b09e24d","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["vision","decision","4b"],
-      "pulls": "65.5K",
-      "pulls_approx": 65500,
+      "pulls": "66.1K",
+      "pulls_approx": 66100,
       "updated": "3 weeks ago",
       "updated_at": "2026-11-03T20:39:00Z"
     },
@@ -10431,8 +10431,8 @@
         {"tag":"2b-bf16","size":"4.0GB","digest":"0697269928c0","model_info":{"contextWindow":"125K","parameters":"1.73b","quantization":"BF16","arch":"lfm3","projector":{"arch":"clip","parameters":"285m","quantization":"BF16"},"shape":{"arch":"lfm3","block_count":24,"embedding_length":2048,"context_length":128000,"attention.head_count":16,"attention.key_length":128,"rope.dimension_count":128,"attention.sliding_window":256}}}
       ],
       "params": ["vision","tools","audio","2b"],
-      "pulls": "63.9K",
-      "pulls_approx": 63900,
+      "pulls": "64.4K",
+      "pulls_approx": 64400,
       "updated": "1 month ago",
       "updated_at": "2026-10-29T01:55:00Z"
     },
@@ -10442,8 +10442,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "60.5K",
-      "pulls_approx": 60500,
+      "pulls": "60.8K",
+      "pulls_approx": 60800,
       "updated": "1 month ago",
       "updated_at": "2026-10-19T16:00:00Z",
       "cloud": true,
@@ -10461,8 +10461,8 @@
         {"tag":"27b-q4_K_M","size":"17GB","digest":"733585a9ebb6","model_info":{"contextWindow":"256K","parameters":"26.9b","quantization":"Q4_K_M","arch":"qwen35","projector":{"arch":"clip","parameters":"461m","quantization":"F16"},"shape":{"arch":"qwen35","block_count":64,"embedding_length":5120,"context_length":262144,"attention.head_count":24,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["vision","decision","27b"],
-      "pulls": "59.5K",
-      "pulls_approx": 59500,
+      "pulls": "59.9K",
+      "pulls_approx": 59900,
       "updated": "1 month ago",
       "updated_at": "2026-10-17T22:30:00Z"
     },
@@ -10488,8 +10488,8 @@
         {"tag":"8b-bf16","size":"17GB","digest":"554b81f96395","model_info":{"contextWindow":"128K","parameters":"8.38b","quantization":"BF16","arch":"granite","shape":{"arch":"granite","block_count":40,"embedding_length":4096,"context_length":131072,"attention.head_count":32,"attention.head_count_kv":8,"rope.dimension_count":128}}}
       ],
       "params": ["tools","thinking","8b"],
-      "pulls": "58.4K",
-      "pulls_approx": 58400,
+      "pulls": "58.7K",
+      "pulls_approx": 58700,
       "updated": "5 months ago",
       "updated_at": "2026-06-10T21:07:00Z"
     },
@@ -10506,8 +10506,8 @@
         {"tag":"mlx-bf16","size":"67GB","digest":"77c0711e5d46","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["tools","thinking"],
-      "pulls": "55.1K",
-      "pulls_approx": 55100,
+      "pulls": "55.6K",
+      "pulls_approx": 55600,
       "updated": "4 months ago",
       "updated_at": "2026-07-25T18:19:00Z"
     },
@@ -10526,8 +10526,8 @@
         {"tag":"120b-a12b-q8_0","size":"133GB","digest":"b8269ff2e3e0","model_info":{"contextWindow":"1M","parameters":"124b","quantization":"Q8_0","arch":"nemotron_h_moe","projector":{"arch":"clip","parameters":"842m","quantization":"BF16"},"shape":{"arch":"nemotron_h_moe","block_count":89,"embedding_length":4096,"context_length":1048576,"attention.head_count":32,"attention.key_length":128,"rope.dimension_count":128}}}
       ],
       "params": ["vision","tools","thinking","120b"],
-      "pulls": "51.8K",
-      "pulls_approx": 51800,
+      "pulls": "52.3K",
+      "pulls_approx": 52300,
       "updated": "1 month ago",
       "updated_at": "2026-10-15T17:36:00Z"
     },
@@ -10553,8 +10553,8 @@
         {"tag":"27b-nvfp4","size":"19GB","digest":"4f5575ee2df2","model_info":{"contextWindow":"256K","parameters":"","quantization":""}}
       ],
       "params": ["decision"],
-      "pulls": "44.3K",
-      "pulls_approx": 44300,
+      "pulls": "45.1K",
+      "pulls_approx": 45100,
       "updated": "1 month ago",
       "updated_at": "2026-10-17T22:28:00Z"
     },
@@ -10572,8 +10572,8 @@
         {"tag":"9b-bf16","size":"18GB","digest":"1873ffdc0e99","model_info":{"contextWindow":"32K","parameters":"8.95b","quantization":"BF16","arch":"qwen35","shape":{"arch":"qwen35","block_count":32,"embedding_length":4096,"context_length":32768,"attention.head_count":16,"attention.head_count_kv":4,"attention.key_length":256,"rope.dimension_count":64}}}
       ],
       "params": ["tools","decision","thinking","9b"],
-      "pulls": "41K",
-      "pulls_approx": 41000,
+      "pulls": "41.4K",
+      "pulls_approx": 41400,
       "updated": "1 month ago",
       "updated_at": "2026-10-13T00:39:00Z"
     },
@@ -10590,8 +10590,8 @@
         {"tag":"421m-typed-decisions-bf16","size":"844MB","digest":"84a7be5dd978","model_info":{"contextWindow":"8K","parameters":"421m","quantization":"BF16","arch":"modern-bert","shape":{"arch":"modern-bert","block_count":30,"embedding_length":1024,"context_length":8192,"attention.head_count":16,"attention.sliding_window":128}}}
       ],
       "params": ["embedding","decision"],
-      "pulls": "39.8K",
-      "pulls_approx": 39800,
+      "pulls": "40.3K",
+      "pulls_approx": 40300,
       "updated": "1 month ago",
       "updated_at": "2026-10-16T16:16:00Z"
     },
@@ -10601,8 +10601,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "39.5K",
-      "pulls_approx": 39500,
+      "pulls": "39.8K",
+      "pulls_approx": 39800,
       "updated": "1 month ago",
       "updated_at": "2026-10-06T13:00:00Z",
       "cloud": true,
@@ -10614,8 +10614,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "34.6K",
-      "pulls_approx": 34600,
+      "pulls": "35.1K",
+      "pulls_approx": 35100,
       "updated": "3 weeks ago",
       "updated_at": "2026-11-04T16:00:00Z",
       "cloud": true,
@@ -10627,8 +10627,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "27.7K",
-      "pulls_approx": 27700,
+      "pulls": "27.9K",
+      "pulls_approx": 27900,
       "updated": "1 month ago",
       "updated_at": "2026-10-15T09:00:00Z",
       "cloud": true,
@@ -10640,8 +10640,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "13.4K",
-      "pulls_approx": 13400,
+      "pulls": "13.7K",
+      "pulls_approx": 13700,
       "updated": "2 months ago",
       "updated_at": "2026-09-22T16:00:00Z",
       "cloud": true,
@@ -10653,8 +10653,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "12.6K",
-      "pulls_approx": 12600,
+      "pulls": "12.8K",
+      "pulls_approx": 12800,
       "updated": "2 months ago",
       "updated_at": "2026-09-22T16:00:00Z",
       "cloud": true,
@@ -10666,8 +10666,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "11.8K",
-      "pulls_approx": 11800,
+      "pulls": "12.1K",
+      "pulls_approx": 12100,
       "updated": "2 weeks ago",
       "updated_at": "2026-11-12T17:00:00Z",
       "cloud": true,
@@ -10679,8 +10679,8 @@
       "tags": [
       ],
       "params": ["vision","tools","thinking","cloud"],
-      "pulls": "5,302",
-      "pulls_approx": 5302,
+      "pulls": "5,615",
+      "pulls_approx": 5615,
       "updated": "1 week ago",
       "updated_at": "2026-11-19T23:00:00Z",
       "cloud": true,
