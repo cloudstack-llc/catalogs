@@ -72,8 +72,21 @@ function fixtureGitHub() {
   };
 }
 
-function fixtureFetch({ foundationModelsPublished = false, images = "missing", imagesStatus = 500, mlxDev, trainer = "missing" } = {} = {}) {
+function fixtureFetch({ foundationModelsPublished = false, images = "missing", imagesStatus = 500, mlxDev, trainer = "missing", imagesFast = "missing" } = {} = {}) {
   return async (url, options = {}) => {
+    if (url.includes("/images-nnc/")) {
+      if (imagesFast === "missing") return new Response(null, { status: 404 });
+      if (url.endsWith("runtime-manifest.json")) {
+        const manifest = imagesFast === "malformed"
+          ? { object: "msty.nexus.images_runtime", runtimeId: "images", runtimeVersion: "0.1.0" }
+          : { object: "msty.nexus.images_runtime", runtimeId: "images", variant: "nnc", runtimeVersion: "0.1.0" };
+        return new Response(options.method === "HEAD" ? null : JSON.stringify(manifest));
+      }
+      if (url.endsWith("checksums.txt")) return new Response(`${sha("d")}  msty-nexus-images-nnc.tgz\n`);
+      if (options.method === "HEAD" && url.endsWith("msty-nexus-images-nnc.tgz")) {
+        return new Response(null, { headers: { "content-length": "4200000" } });
+      }
+    }
     if (url.includes("/trainer/")) {
       if (trainer === "missing") return new Response(null, { status: 404 });
       if (url.endsWith("runtime-manifest.json")) {
@@ -390,4 +403,42 @@ test("v3 dev lists the trainer from its dev publish; stable and v2 never ask", a
   for (const release of stable.releases) release.channel = "stable";
   stable.releases = stable.releases.filter((release) => release.runtimeId !== "foundationmodels");
   assert.throws(() => validateRuntimeFeed(stable, "stable", { feedVersion: 3 }), /trainer is not enabled for the stable channel/);
+});
+
+test("v3 dev lists the Metal image engine as images-fast; stable and v2 never ask", async () => {
+  const published = fixtureFetch({ imagesFast: "published" });
+  const dev = await build({ fetchImpl: published, channel: "dev", feedVersion: 3 });
+  const fast = dev.releases.find((release) => release.runtimeId === "images-fast");
+  const url = "https://nexus-assets.msty.ai/msty-nexus/runtime/images-nnc/latest/dev/msty-nexus-images-nnc.tgz";
+  assert.deepEqual(fast.artifacts, [{
+    os: "darwin",
+    arch: "arm64",
+    backend: "nnc",
+    url,
+    sha256: sha("d"),
+    sizeBytes: 4200000,
+    archiveFormat: "tar.gz",
+    executablePath: "msty-nexus-images-nnc_0.1.0_darwin_arm64/msty-nexus-images-nnc",
+  }]);
+  assert.equal(fast.runtimeVersion, "0.1.0");
+
+  for (const [channel, feedVersion] of [["stable", 3], ["dev", 2], ["stable", 2]]) {
+    const fetchImpl = async (target, options) => {
+      assert.equal(target.includes("/images-nnc/"), false, `${channel} v${feedVersion} must not ask for the Metal image engine`);
+      return published(target, options);
+    };
+    assert.equal(runtimeIds(await build({ fetchImpl, channel, feedVersion })).includes("images-fast"), false);
+  }
+
+  assert.equal(runtimeIds(await build({ fetchImpl: fixtureFetch(), channel: "dev", feedVersion: 3 })).includes("images-fast"), false);
+  await assert.rejects(build({ fetchImpl: fixtureFetch({ imagesFast: "malformed" }), channel: "dev", feedVersion: 3 }), /Metal image runtime manifest identity is invalid/);
+  assert.throws(() => validateRuntimeFeed(dev, "dev"), /unsupported runtime images-fast in a v2 feed/);
+  const nncInV2 = structuredClone(dev);
+  nncInV2.releases = nncInV2.releases.filter((release) => ["ollama", "llamacpp", "mlx"].includes(release.runtimeId));
+  nncInV2.releases.find((release) => release.runtimeId === "mlx").artifacts[0].backend = "nnc";
+  assert.throws(() => validateRuntimeFeed(nncInV2, "dev"), /backend nnc is not allowed in a v2 feed/);
+  const stable = structuredClone(dev);
+  for (const release of stable.releases) release.channel = "stable";
+  stable.releases = stable.releases.filter((release) => !["foundationmodels", "trainer"].includes(release.runtimeId));
+  assert.throws(() => validateRuntimeFeed(stable, "stable", { feedVersion: 3 }), /images-fast is not enabled for the stable channel/);
 });
