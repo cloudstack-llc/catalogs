@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T18:22:21Z",
+  "generated_at": "2026-11-29T00:43:28Z",
   "cost_unit": "usd_per_million_tokens",
-  "source": {"url":"https://models.dev/api.json","etag":"W/\"7847c7a87c214b8a89bb9913958b332b\"","sha256":"7847c7a87c214b8a89bb9913958b332b5443514dfe5dd6acca2b159e5756e752","bytes":6859630},
-  "counts": {"providers":314,"models":9608,"dropped":0},
+  "source": {"url":"https://models.dev/api.json","etag":"W/\"77a7cb054640496bdae364301098be46\"","sha256":"77a7cb054640496bdae364301098be464860d247a329db2ca4438e90dbec5369","bytes":6890017},
+  "counts": {"providers":314,"models":9644,"dropped":0},
   "providers": {
     "302ai": {
       "MiniMax-M1": {"input":0.132,"output":1.254,"context":1000000,"max_output":128000},
@@ -246,10 +246,11 @@
     },
     "abliteratedllm": {
       "deepseek-v4.1-flash-1017": {"input":0.27,"output":1.08,"cache_read":0.0054,"context":1048576,"max_output":1048576},
-      "deepseek-v4.1-flash-1017-ultrafast": {"input":2.16,"output":8.64,"cache_read":0.0432,"context":1048576,"max_output":1048576},
+      "deepseek-v4.1-flash-1017-ultrafast": {"input":1.08,"output":4.32,"cache_read":0.0216,"context":1048576,"max_output":131072},
       "deepseek-v4.1-flash-original": {"input":0.27,"output":1.08,"cache_read":0.0054,"context":1048576,"max_output":1048576},
       "ember-1": {"input":2.7,"output":13.5,"cache_read":0.27,"context":1048576,"max_output":1048576},
       "glm-5.3": {"input":1.26,"output":3.96,"cache_read":0.234,"context":1048576,"max_output":1048576},
+      "glm-5.3-cyber-abliterated": {"input":0.9,"output":1.8,"cache_read":0.135,"context":1048576,"max_output":131072},
       "glm-5.3-fast": {"input":1.89,"output":5.94,"cache_read":0.351,"context":1048576,"max_output":1048576},
       "glm-5.3-flash": {"input":0.135,"output":0.45,"cache_read":0.027,"context":1048576,"max_output":1048576},
       "glm-5.3-flash-abliterated": {"input":0.0977,"output":0.3421,"cache_read":0.0098,"context":1048576,"max_output":131072},
@@ -351,6 +352,7 @@
       "alicloud-glm-5.1": {"input":0.84,"output":3.38,"cache_read":0.169,"cache_write":1.05625,"context":200000,"max_output":128000},
       "claude-fable-5": {"input":11,"output":55,"cache_read":1.1,"cache_write":13.75,"context":1000000,"max_output":128000},
       "claude-fable-5-1": {"input":11,"output":55,"cache_read":0.275,"cache_write":13.75,"context":1000000,"max_output":128000},
+      "claude-fable-5-2": {"input":8.8,"output":44,"cache_read":0.22,"cache_write":11,"context":1000000,"max_output":128000},
       "claude-haiku-4-5": {"input":1.1,"output":5.5,"cache_read":0.11,"cache_write":1.375,"context":200000,"max_output":64000},
       "claude-haiku-5-5": {"input":0.1,"output":0.5,"cache_read":0.01,"cache_write":0.125,"context":1000000,"max_output":128000,"tiers":[{"input":0.5,"output":2.5,"cache_read":0.05,"cache_write":0.625,"above_context":100000}]},
       "claude-opus-4-5": {"input":5,"output":25,"cache_read":0.5,"cache_write":6.25,"context":200000,"max_output":64000},
@@ -407,6 +409,9 @@
       "gemini-3.7-flash": {"input":0.75,"output":3.75,"cache_read":0.075,"input_audio":0.75,"context":1048576,"max_output":65536},
       "gemini-3.8-flash": {"input":0.75,"output":3.75,"cache_read":0.075,"input_audio":0.75,"context":1048576,"max_output":65536},
       "gemini-4-argon": {"input":2,"output":10,"cache_read":0.1,"input_audio":2,"context":1048576,"max_output":65536},
+      "gemini-4-carbon": {"input":2.2,"output":11,"cache_read":0.11,"input_audio":2.2,"context":1048576,"max_output":65536},
+      "gemini-4-hydrogen": {"input":1.5,"output":7.5,"cache_read":0.075,"input_audio":1.5,"context":1048576,"max_output":65536},
+      "gemini-4-neon": {"input":3.3,"output":16.5,"cache_read":0.165,"input_audio":3.3,"context":1048576,"max_output":65536},
       "gemma-4-26b-a4b-it-free": {"input":0,"output":0,"context":262144,"max_output":32768},
       "gemma-4-31b-it-free": {"input":0,"output":0,"context":262144,"max_output":32768},
       "glm-4.5v": {"input":0.274,"output":1.096,"context":64000,"max_output":16384,"tiers":[{"input":0.548,"output":1.644,"above_context":32000}]},
@@ -418,7 +423,9 @@
       "glm-5.3": {"input":1.1268,"output":3.9438,"cache_read":0.2817,"context":1000000,"max_output":131072},
       "glm-5.3-flash": {"input":0.11268,"output":0.39438,"cache_read":0.02817,"context":1000000,"max_output":131072},
       "glm-5v-turbo": {"input":0.7042,"output":3.09848,"cache_read":0.169008,"context":200000,"max_output":131072,"tiers":[{"input":0.986,"output":3.662004,"cache_read":0.253402,"above_context":32000}]},
+      "gpt-4.1": {"input":2,"output":8,"cache_read":0.5,"context":1047576,"max_output":32768},
       "gpt-4.1-mini": {"input":0.4,"output":1.6,"cache_read":0.1,"context":1047576,"max_output":32768},
+      "gpt-4.1-nano": {"input":0.1,"output":0.4,"cache_read":0.025,"context":1047576,"max_output":32768},
       "gpt-4o": {"input":2.5,"output":10,"cache_read":1.25,"context":128000,"max_output":16384},
       "gpt-5": {"input":1.25,"output":10,"cache_read":0.125,"context":400000,"max_output":128000},
       "gpt-5.1": {"input":1.25,"output":10,"cache_read":0.125,"context":400000,"max_output":128000},
@@ -439,6 +446,9 @@
       "gpt-6-luna": {"input":0.1,"output":0.5,"cache_read":0.01,"cache_write":0.125,"context":1050000,"max_output":128000,"tiers":[{"input":0.2,"output":0.75,"cache_read":0.02,"cache_write":0.25,"above_context":272000}]},
       "gpt-6-sol": {"input":2,"output":10,"cache_read":0.2,"cache_write":2.5,"context":1050000,"max_output":128000,"tiers":[{"input":4,"output":15,"cache_read":0.4,"cache_write":5,"above_context":272000}]},
       "gpt-6.1-sol": {"input":2,"output":10,"cache_read":0.1,"cache_write":2.5,"context":1050000,"max_output":128000,"tiers":[{"input":4,"output":15,"cache_read":0.2,"cache_write":5,"above_context":272000}]},
+      "gpt-6.1-terra": {"input":1,"output":5,"cache_read":0.05,"cache_write":1.25,"context":1050000,"max_output":128000,"tiers":[{"input":2,"output":7.5,"cache_read":0.1,"cache_write":2.5,"above_context":272000}]},
+      "gpt-6.2-astra": {"input":8,"output":40,"cache_read":0.4,"cache_write":10,"context":1050000,"max_output":128000,"tiers":[{"input":16,"output":60,"cache_read":0.8,"cache_write":20,"above_context":272000}]},
+      "gpt-6.2-sol": {"input":2,"output":10,"cache_read":0.1,"cache_write":2.5,"context":1050000,"max_output":128000,"tiers":[{"input":4,"output":15,"cache_read":0.2,"cache_write":5,"above_context":272000}]},
       "gpt-image-1.5": {"input":5,"output":10},
       "gpt-image-2": {"input":5,"output":10,"cache_read":1.25},
       "gpt-image-2.5-flare": {"input":5,"output":10,"cache_read":1.25},
@@ -1436,6 +1446,7 @@
       "google/gemma-4-31B-it": {"input":0.280375,"output":0.56075,"context":128000,"max_output":8192},
       "mistralai/Mistral-Small-3.2-24B-Instruct-2506": {"input":0.33645,"output":0.33645,"context":32000,"max_output":8192},
       "moonshotai/Kimi-K3": {"input":3.3645,"output":16.8225,"cache_read":1.00935,"context":327680,"max_output":32768},
+      "moonshotai/Kimi-K3.1-Pro": {"input":3.2967,"output":10.989,"cache_read":0.98901,"context":327680,"max_output":32768},
       "zai-org/GLM-5.2": {"input":1.54,"output":4.84,"context":524288,"max_output":32768},
       "zai-org/GLM-5.3-Flash": {"input":0.29,"output":0.58,"context":1048576,"max_output":16384}
     },
@@ -1584,7 +1595,8 @@
     },
     "claudinio": {
       "claudinio": {"input":0.5,"output":2,"cache_read":0.15,"context":256000,"max_output":64000},
-      "claudius": {"input":3,"output":8,"cache_read":0.9,"context":256000,"max_output":64000}
+      "claudius": {"input":3,"output":8,"cache_read":0.9,"context":256000,"max_output":64000},
+      "deepseek-v4.1-flash": {"input":0.15,"output":0.6,"cache_read":0.003,"reasoning":0.6,"context":1000000,"max_output":384000}
     },
     "cline-pass": {
       "cline-pass/deepseek-v4-flash": {"input":0.14,"output":0.28,"cache_read":0.0028,"context":1000000,"max_output":384000},
@@ -1614,7 +1626,6 @@
       "deepseek-v4.1-flash": {"input":0.27,"output":1.08,"cache_read":0.0054,"context":1000000,"max_output":384000},
       "glm-5.3": {"input":1.26,"output":3.96,"cache_read":0.234,"context":1000000,"max_output":131072},
       "glm-5.3-flash": {"input":0.165,"output":0.55,"cache_read":0.033,"context":1000000,"max_output":131072},
-      "glm-5v-turbo": {"input":2.4,"output":8,"cache_read":0.48,"context":200000,"max_output":131072},
       "mistral-large-4": {"input":1.54,"output":4.62,"cache_read":0.154,"context":1048576,"max_output":262144}
     },
     "cloudferro-sherlock": {
@@ -2201,13 +2212,16 @@
     "crusoe": {
       "Qwen/Qwen3-235B-A22B-Instruct-2507": {"input":0.22,"output":0.8,"cache_read":0.11,"context":262144,"max_output":16384},
       "deepseek-ai/DeepSeek-V3-0324": {"input":0.5,"output":1.5,"cache_read":0.25,"context":163840,"max_output":163840},
+      "deepseek-ai/DeepSeek-V4.1-Flash": {"input":0.29,"output":1.2,"cache_read":0.007,"context":1000000,"max_output":384000},
       "google/gemma-4-31b-it": {"input":0.14,"output":0.4,"cache_read":0.14,"context":262144,"max_output":32768},
       "meta-llama/Llama-3.3-70B-Instruct": {"input":0.25,"output":0.75,"cache_read":0.13,"context":128000,"max_output":4096},
       "moonshotai/Kimi-K2.6": {"input":0.7,"output":3.5,"cache_read":0.35,"context":262144,"max_output":262144},
       "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B": {"input":0.05,"output":0.2,"cache_read":0.03,"context":262144,"max_output":262144},
       "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B": {"input":0.3,"output":2.4,"cache_read":0.15,"context":262144,"max_output":262144},
+      "nvidia/NVIDIA-Nemotron-3.5-Super-VL": {"input":0.1,"output":0.4,"cache_read":0.08,"context":1048576,"max_output":262144},
       "nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B": {"input":0.3,"output":1.83,"cache_read":0.3,"input_audio":0.5,"context":256000,"max_output":65536},
       "openai/gpt-oss-120b": {"input":0.05,"output":0.25,"cache_read":0.05,"context":131072,"max_output":131072},
+      "zai-org/GLM-5.3": {"input":1.4,"output":4.4,"cache_read":0.26,"context":1000000,"max_output":131072},
       "zai/GLM-5.1": {"input":1.2,"output":4.4,"cache_read":0.25,"context":200000,"max_output":131072},
       "zai/GLM-5.2": {"input":1.4,"output":4.4,"cache_read":0.26,"context":1000000,"max_output":131072}
     },
@@ -2715,9 +2729,11 @@
       "o3": {"input":2,"output":8,"cache_read":0.5,"context":200000,"max_output":100000},
       "o3-pro": {"input":20,"output":80,"context":200000,"max_output":100000},
       "palmyra-vision-7b": {"input":0.15,"output":0.6,"context":4096,"max_output":4096},
+      "phi-4": {"input":0.07,"output":0.14,"context":16384,"max_output":16384},
       "pixtral-large-2502": {"input":2,"output":6,"context":128000,"max_output":8192},
       "qwen-max": {"input":1.04,"output":4.16,"cache_read":0.208,"context":32768,"max_output":8192},
       "qwen-mt-plus": {"input":1.599,"output":4.7905,"context":4096,"max_output":4096},
+      "qwen2.5-72b-instruct": {"input":0.36,"output":0.4,"context":32768,"max_output":8192},
       "qwen2.5-7b-instruct": {"input":0.04,"output":0.1,"context":32768,"max_output":8192},
       "qwen2.5-coder-32b-instruct": {"input":0.66,"output":1,"context":32768,"max_output":8192},
       "qwen3-235b-a22b-instruct-2507": {"input":0.09,"output":0.55,"context":262144,"max_output":16384},
@@ -2971,6 +2987,7 @@
       "accounts/fireworks/routers/qwen-max-latest": {"input":2,"output":6,"cache_read":0.25,"context":262144,"max_output":131072}
     },
     "fortytwo": {
+      "nvidia/nemotron-3.5-super-vl": {"input":0.15,"output":0.45,"cache_read":0.015,"context":262144,"max_output":235929},
       "qwen/qwen3.8-27b": {"input":0.425,"output":2.55,"cache_read":0.085,"context":262144,"max_output":235929}
     },
     "freemodel": {
@@ -3143,7 +3160,7 @@
       "anthropic/claude-opus-4.7": {"input":4.5,"output":22.5,"cache_read":0.45,"context":409600,"max_output":128000},
       "anthropic/claude-opus-4.8": {"input":5,"output":25,"cache_read":0.5,"context":1000000,"max_output":128000},
       "anthropic/claude-sonnet-4.6": {"input":3,"output":15,"cache_read":0.3,"context":409600,"max_output":128000},
-      "deepseek-ai/DeepSeek-V4-Flash": {"input":0.112,"output":0.224,"cache_read":0.022,"context":1048575,"max_output":384000},
+      "deepseek-ai/DeepSeek-V4-Flash": {"input":0.091,"output":0.182,"cache_read":0.0182,"context":1048575,"max_output":384000},
       "deepseek-ai/DeepSeek-V4-Pro": {"input":1.392,"output":2.784,"cache_read":0.116,"context":1048576,"max_output":384000},
       "moonshotai/Kimi-K2.6": {"input":0.855,"output":3.6,"cache_read":0.144,"context":65536,"max_output":65536},
       "moonshotai/kimi-k2.7-code-highspeed": {"input":1.9,"output":8,"cache_read":0.38,"context":262144,"max_output":262144},
@@ -3480,6 +3497,7 @@
       "anthropic/claude-sonnet-5.5": {"input":3.0584,"output":15.2923,"cache_read":0.1529,"cache_write":3.8231,"context":1000000,"max_output":128000}
     },
     "huggingface": {
+      "ByteDance-Seed/UI-TARS-1.5-7B": {"input":0.1,"output":0.2,"context":128000,"max_output":128000},
       "CohereLabs/command-a-plus-05-2026-bf16": {"input":0.3,"output":1.5,"context":192000,"max_output":64000},
       "Gryphe/MythoMax-L2-13b": {"input":0.08,"output":0.11,"context":8192,"max_output":3200},
       "MiniMaxAI/MiniMax-M2.5": {"input":0.3,"output":1.2,"context":65536,"max_output":65536},
@@ -3487,6 +3505,7 @@
       "MiniMaxAI/MiniMax-M3": {"input":0.23,"output":0.96,"context":1048576,"max_output":512000},
       "MiniMaxAI/MiniMax-M3.1-Flash": {"input":0.075,"output":0.3,"context":1048576,"max_output":512000},
       "NousResearch/Hermes-4-405B": {"input":1,"output":3,"context":131072,"max_output":117964},
+      "Qwen/Qwen2.5-72B-Instruct": {"input":0.36,"output":0.4,"context":32768,"max_output":8192},
       "Qwen/Qwen2.5-Coder-32B-Instruct": {"input":0.66,"output":1,"context":32768,"max_output":8192},
       "Qwen/Qwen2.5-VL-72B-Instruct": {"input":0.8,"output":1,"context":128000,"max_output":8192},
       "Qwen/Qwen3-235B-A22B-Instruct-2507": {"input":0.09,"output":0.55,"context":262144,"max_output":16384},
@@ -3494,16 +3513,18 @@
       "Qwen/Qwen3-30B-A3B-Instruct-2507": {"input":0.1,"output":0.3,"context":262144,"max_output":16384},
       "Qwen/Qwen3-32B": {"input":0.08,"output":0.28,"context":40960,"max_output":16384},
       "Qwen/Qwen3-Coder-30B-A3B-Instruct": {"input":0.15,"output":0.6,"context":262144,"max_output":65536},
+      "Qwen/Qwen3-Coder-480B-A35B-Instruct": {"input":0.3,"output":1,"context":262144,"max_output":65536},
       "Qwen/Qwen3-Coder-Next": {"input":0.12,"output":0.8,"context":262144,"max_output":65536},
       "Qwen/Qwen3-Embedding-4B": {"input":0.01,"output":0,"context":32768},
       "Qwen/Qwen3-Embedding-8B": {"input":0.01,"output":0,"context":32768},
       "Qwen/Qwen3-Next-80B-A3B-Instruct": {"input":0.09,"output":1.1,"context":262144,"max_output":32768},
       "Qwen/Qwen3-VL-235B-A22B-Instruct": {"input":0.2,"output":0.88,"context":262144,"max_output":32768},
       "Qwen/Qwen3-VL-30B-A3B-Instruct": {"input":0.15,"output":0.6,"context":262144,"max_output":32768},
+      "Qwen/Qwen3-VL-8B-Instruct": {"input":0.25,"output":0.75,"context":262144,"max_output":32768},
       "Qwen/Qwen3.5-27B": {"input":0.26,"output":2.6,"context":262144,"max_output":65536},
       "Qwen/Qwen3.5-35B-A3B": {"input":0.14,"output":1,"context":262144,"max_output":65536},
       "Qwen/Qwen3.5-397B-A17B": {"input":0.45,"output":3,"context":262144,"max_output":32768},
-      "Qwen/Qwen3.5-9B": {"input":0.066,"output":0.097,"context":262144,"max_output":65536},
+      "Qwen/Qwen3.5-9B": {"input":0.085,"output":0.125,"context":262144,"max_output":65536},
       "Qwen/Qwen3.6-27B": {"input":0.32,"output":3.2,"context":262144,"max_output":65536},
       "Qwen/Qwen3.6-35B-A3B": {"input":0.1,"output":0.89,"context":262144,"max_output":65536},
       "Qwen/Qwen3.8-2.4T-A95B": {"input":2,"output":6,"context":1000000,"max_output":131072},
@@ -3520,7 +3541,7 @@
       "deepseek-ai/DeepSeek-V3": {"input":0.32,"output":0.89,"context":163840,"max_output":8192},
       "deepseek-ai/DeepSeek-V3.1": {"input":0.25,"output":0.95,"context":163840,"max_output":8192},
       "deepseek-ai/DeepSeek-V3.2": {"input":0.26,"output":0.38,"context":163840,"max_output":65536},
-      "deepseek-ai/DeepSeek-V4-Flash": {"input":0.09,"output":0.18,"context":1048576,"max_output":384000},
+      "deepseek-ai/DeepSeek-V4-Flash": {"input":0.07,"output":0.14,"context":1048576,"max_output":384000},
       "deepseek-ai/DeepSeek-V4-Flash-0731": {"input":0.07,"output":0.14,"context":1048576,"max_output":384000},
       "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp": {"input":0.2156,"output":0.6468,"context":1048576,"max_output":384000},
       "deepseek-ai/DeepSeek-V4-Pro": {"input":0.89,"output":1.5069,"context":1048576,"max_output":393216},
@@ -3533,19 +3554,21 @@
       "google/gemma-3-27b-it": {"input":0.08,"output":0.16,"context":131072,"max_output":131072},
       "google/gemma-3-4b-it": {"input":0.04,"output":0.05,"context":131072,"max_output":131072},
       "google/gemma-4-26B-A4B-it": {"input":0.0675,"output":0.225,"context":262144,"max_output":32768},
-      "google/gemma-4-31B-it": {"input":0.34,"output":0.1,"context":262144,"max_output":32768},
+      "google/gemma-4-31B-it": {"input":0.142,"output":0.238,"context":262144,"max_output":32768},
       "ibm-granite/granite-4.2-8b": {"input":0.06,"output":0.15,"context":131072,"max_output":117964},
       "inclusionAI/Ling-3.0-flash": {"input":0.06,"output":0.18,"context":131072,"max_output":32768},
       "inclusionAI/Ling-3.0-flash-VL": {"input":0.06,"output":0.18,"context":131072,"max_output":32768},
       "inclusionAI/LingSante-3.1-air-VL": {"input":0.06,"output":0.18,"context":131072,"max_output":32768},
       "meta-llama/Llama-3.1-70B-Instruct": {"input":0.72,"output":0.72,"context":131072,"max_output":4096},
       "meta-llama/Llama-3.1-8B-Instruct": {"input":0.02,"output":0.04,"context":131072,"max_output":4096},
+      "meta-llama/Llama-3.2-3B-Instruct": {"input":0.05,"output":0.33,"context":131072,"max_output":131072},
       "meta-llama/Llama-3.3-70B-Instruct": {"input":0.1,"output":0.32,"context":131072,"max_output":4096},
       "meta-llama/Llama-4-Maverick-17B-128E-Instruct": {"input":0.35,"output":1,"context":524288,"max_output":16384},
       "meta-llama/Llama-4-Scout-17B-16E-Instruct": {"input":0.1,"output":0.3,"context":327680,"max_output":16384},
       "meta-llama/Llama-Guard-4-12B": {"input":0.18,"output":0.18,"context":163840,"max_output":163840},
       "meta-models/Muse-Glimmer-30B": {"input":0.3,"output":1.2,"context":131072,"max_output":131072},
       "meta-models/Muse-Spark-Open-816B-A42B": {"input":1.25,"output":4.25,"context":1048576,"max_output":131072},
+      "microsoft/phi-4": {"input":0.07,"output":0.14,"context":16384,"max_output":16384},
       "mistralai/Mistral-Large-4-1T-A52B": {"input":0.7,"output":2.1,"context":1048576,"max_output":262144},
       "moonshotai/Kimi-K2.5": {"input":0.6,"output":3,"context":262144,"max_output":262144},
       "moonshotai/Kimi-K2.6": {"input":0.57,"output":2.4,"context":262144,"max_output":262144},
@@ -3706,9 +3729,9 @@
       "infer/claude-fable-5-1:low-cost": {"input":4.91,"output":24.53,"cache_read":0.13,"cache_write":6.14,"context":1000000,"max_output":128000},
       "infer/claude-opus-5-5:low-cost": {"input":1.97,"output":9.81,"cache_read":0.1,"cache_write":2.46,"context":1000000,"max_output":128000},
       "infer/claude-sonnet-5-5:low-cost": {"input":0.99,"output":4.91,"cache_read":0.1,"cache_write":1.23,"context":1000000,"max_output":128000},
-      "infer/gemini-3.1-pro-preview:low-cost": {"input":1.18,"output":5.3,"cache_read":0.12,"cache_write":1.33,"context":199999,"max_output":65536},
+      "infer/gemini-3.1-pro-preview:official": {"input":2.5,"output":15,"cache_read":0.25,"cache_write":0.46875,"context":199999,"max_output":65536},
       "infer/gemini-3.8-flash:low-cost": {"input":0.45,"output":2.21,"cache_read":0.05,"cache_write":0.3,"context":1048576,"max_output":65536},
-      "infer/gpt-5.6-sol:official": {"input":2.5,"output":12.5,"cache_read":0.25,"cache_write":3.125,"context":271999,"max_output":128000},
+      "infer/gpt-5.6-sol:official": {"input":5,"output":25,"cache_read":0.5,"cache_write":6.25,"context":271999,"max_output":128000},
       "infer/gpt-6-astra:low-cost": {"input":1.18,"output":4.42,"cache_read":0.12,"cache_write":1.48,"context":271999,"max_output":128000},
       "infer/gpt-6-astra:official": {"input":12.5,"output":62.5,"cache_read":1.25,"cache_write":15.625,"context":271999,"max_output":128000},
       "infer/gpt-6.1-sol:low-cost": {"input":0.24,"output":0.89,"cache_read":0.02,"cache_write":0.3,"context":271999,"max_output":128000},
@@ -3950,7 +3973,7 @@
       "claude-sonnet-5.5": {"input":0.7784,"output":3.89,"cache_read":0.0778,"cache_write":0.9731,"context":1000000,"max_output":128000},
       "deepseek-v4-flash": {"input":0.1497,"output":0.7485,"cache_read":0.015,"cache_write":0.1497,"context":1000000,"max_output":384000},
       "deepseek-v4-pro": {"input":0.4491,"output":2.25,"cache_read":0.0449,"cache_write":0.4491,"context":1000000,"max_output":384000},
-      "deepseek-v4.1-flash": {"input":0.1497,"output":0.7485,"cache_read":0.015,"cache_write":0.1497,"context":1000000,"max_output":384000},
+      "deepseek-v4.1-flash-1017": {"input":0.0683,"output":0.273,"cache_read":0.0014,"cache_write":0.0683,"context":1000000,"max_output":384000},
       "glm-5.3": {"input":0.6228,"output":3.11,"cache_read":0.0623,"cache_write":0.6228,"context":1000000,"max_output":131072},
       "gpt-5.5": {"input":0.3892,"output":2.34,"cache_read":0.0389,"cache_write":0.3892,"context":1050000,"max_output":128000},
       "gpt-5.6-sol": {"input":0.6228,"output":2.8,"cache_read":0.0623,"cache_write":0.7784,"context":1050000,"max_output":128000},
@@ -5460,7 +5483,8 @@
     },
     "lyceum": {
       "deepseek/deepseek-v4-flash-0731": {"input":0.25,"output":0.3,"cache_read":0.06,"context":1048576,"max_output":65536},
-      "deepseek/deepseek-v4.1-flash": {"input":0.5,"output":1.5,"cache_read":0.125,"context":1048576,"max_output":131072},
+      "deepseek/deepseek-v4.1-flash": {"input":0.33,"output":1.3,"cache_read":0.033,"context":1048576,"max_output":131072},
+      "minimax/minimax-m3.1-flash": {"input":0.3,"output":1.2,"cache_read":0.075,"context":1048576,"max_output":65536},
       "moonshotai/kimi-k2.7-code": {"input":1.25,"output":4.5,"cache_read":0.31,"context":262144,"max_output":65536},
       "moonshotai/kimi-k3.1-pro": {"input":2,"output":10,"cache_read":0.2,"context":1048576,"max_output":65536},
       "qwen/qwen3.8-2.4t-a95b": {"input":2.5,"output":6,"cache_read":0.63,"context":262144,"max_output":65536},
@@ -5670,6 +5694,7 @@
       "qwen/qwen3-vl-235b-a22b-instruct": {"input":0.21,"output":1.9,"cache_read":0.105,"context":131072,"max_output":32768},
       "qwen/qwen3-vl-235b-a22b-thinking": {"input":0.287,"output":2.867,"cache_read":0.0574,"context":131072,"max_output":32768},
       "qwen/qwen3-vl-30b-a3b-instruct": {"input":0.15,"output":0.6,"cache_read":0.0216,"context":131072,"max_output":32768},
+      "qwen/qwen3-vl-8b-instruct": {"input":0.25,"output":0.75,"cache_read":0.125,"context":262144,"max_output":65536},
       "qwen/qwen3-vl-flash": {"input":0.022,"output":0.215,"cache_read":0.0044,"cache_write":0.0275,"context":262144,"max_output":65536},
       "qwen/qwen3-vl-plus": {"input":0.143,"output":1.434,"cache_read":0.0286,"cache_write":0.17875,"context":262144,"max_output":65536},
       "qwen/qwen3.5-122b-a10b": {"input":0.115,"output":0.917,"cache_read":0.023,"context":131072,"max_output":32768},
@@ -5848,10 +5873,14 @@
       "ZhipuAI/GLM-4.6": {"input":0,"output":0,"context":202752,"max_output":98304}
     },
     "modular": {
-      "MiniMaxAI/MiniMax-M3.1-Flash": {"input":0.15,"output":0.6,"cache_read":0.015,"context":1048576,"max_output":512000},
+      "MiniMaxAI/MiniMax-M3.1-Flash": {"input":0.15,"output":0.6,"cache_read":0.015,"context":1048553,"max_output":512000},
       "deepseek/deepseek-v4.1-flash-1017": {"input":0.17,"output":1.2,"cache_read":0.02,"context":1048576,"max_output":384000},
       "google/gemma-4-31b-it": {"input":0.25,"output":0.65,"cache_read":0.08,"context":262144,"max_output":32768},
-      "minimax/minimax-m3": {"input":0.3,"output":1.2,"cache_read":0.06,"context":1048576,"max_output":512000}
+      "meta-models/Muse-Glimmer-30B": {"input":0.3,"output":1.2,"cache_read":0.04,"context":131072,"max_output":131072},
+      "minimax/minimax-m3": {"input":0.3,"output":1.2,"cache_read":0.06,"context":1048576,"max_output":512000},
+      "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B": {"input":0.06,"output":0.16,"cache_read":0.03,"context":1048552,"max_output":262144},
+      "qwen/qwen3.8-27b": {"input":0.45,"output":2.5,"cache_read":0.05,"context":262134,"max_output":32768},
+      "zai-org/glm-5.3": {"input":1.4,"output":4.4,"cache_read":0.26,"context":1048560,"max_output":131072}
     },
     "moneo": {
       "Claude Haiku 5.5": {"input":0.1,"output":0.5,"context":200000,"max_output":128000},
@@ -6450,7 +6479,7 @@
       "tencent/hy3": {"input":0.066,"output":0.26,"cache_read":0.029,"context":262144,"max_output":128000},
       "tencent/hy4": {"input":0.417,"output":1.2505,"cache_read":0.021,"context":1048576,"max_output":65536},
       "tencent/hy4-flash": {"input":0.035,"output":0.1405,"cache_read":0.0015,"context":1048576,"max_output":65536},
-      "tencent/hy4-preview": {"input":0.834,"output":2.501,"cache_read":0.042,"context":1048576,"max_output":64000},
+      "tencent/hy4-preview": {"input":0.7506,"output":2.2509,"cache_read":0.0378,"context":1048576,"max_output":64000},
       "thinkingmachines/Inkling-Small": {"input":0.45,"output":1.2,"cache_read":0.1,"context":524288,"max_output":32768},
       "thinkingmachines/Inkling-Small:thinking": {"input":0.45,"output":1.2,"cache_read":0.1,"context":524288,"max_output":32768},
       "thinkingmachines/inkling": {"input":1,"output":4.05,"cache_read":0.17,"context":1040000,"max_output":32768},
@@ -6837,7 +6866,9 @@
       "meta/llama-guard-4-12b": {"input":0,"output":0,"context":163840,"max_output":16384},
       "meta/muse-glimmer-30b": {"input":0,"output":0,"context":131072,"max_output":131072},
       "minimaxai/minimax-m3.1-flash": {"input":0,"output":0,"context":262144,"max_output":262144},
+      "mistralai/mistral-large-4-1t-a52b": {"input":0,"output":0,"context":262144,"max_output":262144},
       "moonshotai/kimi-k2.6": {"input":0,"output":0,"context":262144,"max_output":262144},
+      "moonshotai/kimi-k3.1-pro": {"input":0,"output":0,"context":1048576,"max_output":65536},
       "nvidia/active-speaker-detection": {"input":0,"output":0,"max_output":4096},
       "nvidia/bevformer": {"input":0,"output":0,"context":128000,"max_output":8192},
       "nvidia/cosmos-reason2-8b": {"input":0,"output":0,"context":131072,"max_output":16384},
@@ -6865,8 +6896,11 @@
       "z-ai/glm-5.3-flash": {"input":0,"output":0,"context":1000000,"max_output":131072}
     },
     "oathbreaker": {
-      "oathbreaker-glm-5.3": {"input":3,"output":5,"cache_read":0.3,"context":131072,"max_output":32768},
-      "oathbreaker-glm-5.3-flash": {"input":0.5,"output":1.5,"cache_read":0.05,"context":131072,"max_output":32768}
+      "oathbreaker-deepseek-v4.1-flash": {"input":0.4,"output":1.2,"cache_read":0.05,"context":32768,"max_output":32768},
+      "oathbreaker-deepseek-v4.1-flash-fast": {"input":0.5,"output":1.5,"cache_read":0.05,"context":32768,"max_output":32768},
+      "oathbreaker-glm-5.3": {"input":3,"output":4,"cache_read":0.3,"context":131072,"max_output":32768},
+      "oathbreaker-glm-5.3-flash": {"input":0.4,"output":1.2,"cache_read":0.05,"context":131072,"max_output":32768},
+      "oathbreaker-kimi-k3.1-pro": {"input":4.5,"output":9,"cache_read":0.45,"context":32768,"max_output":24576}
     },
     "obscurify": {
       "anthropic/claude-haiku-5.5": {"input":0.1105,"output":0.5525,"cache_read":0.01105,"cache_write":0.138125,"context":1000000,"max_output":128000},
@@ -7595,7 +7629,7 @@
       "qwen/qwen3-next-80b-a3b-instruct": {"input":0.1,"output":1.1,"cache_read":0.07,"context":262144,"max_output":32768},
       "qwen/qwen3-vl-235b-a22b-instruct": {"input":0.21,"output":1.9,"cache_read":0.1,"context":262144,"max_output":32768},
       "qwen/qwen3-vl-30b-a3b-instruct": {"input":0.15,"output":0.6,"context":262144,"max_output":16384},
-      "qwen/qwen3-vl-8b-instruct": {"input":0.25,"output":0.75,"cache_read":0.12,"context":262144,"max_output":235929},
+      "qwen/qwen3-vl-8b-instruct": {"input":0.25,"output":0.75,"cache_read":0.12,"context":262144,"max_output":32768},
       "qwen/qwen3.5-122b-a10b": {"input":0.26,"output":2.08,"context":262144,"max_output":65536},
       "qwen/qwen3.5-27b": {"input":0.26,"output":2.6,"context":262144,"max_output":81920},
       "qwen/qwen3.5-35b-a3b": {"input":0.14,"output":1,"cache_read":0.05,"context":262144,"max_output":81920},
@@ -7677,7 +7711,7 @@
       "z-ai/glm-5": {"input":1,"output":3.2,"cache_read":0.2,"context":204800,"max_output":131072},
       "z-ai/glm-5-turbo": {"input":1.2,"output":4,"cache_read":0.24,"context":202752,"max_output":131072},
       "z-ai/glm-5.1": {"input":1.4,"output":4.4,"cache_read":0.26,"context":204800,"max_output":131072},
-      "z-ai/glm-5.2": {"input":0.62,"output":2.42,"cache_read":0.14,"context":1048576,"max_output":131072},
+      "z-ai/glm-5.2": {"input":0.007,"output":6.8,"cache_read":0.006,"context":1048576,"max_output":131072},
       "z-ai/glm-5.3": {"input":0.0699,"output":1.4,"cache_read":0.0689,"context":1048576,"max_output":131072},
       "z-ai/glm-5.3-flash": {"input":0.15,"output":0.5,"cache_read":0.03,"context":1048576,"max_output":131072},
       "z-ai/glm-5.3-flashx": {"input":0.37,"output":1.25,"cache_read":0.075,"context":1048576,"max_output":131072},
@@ -8597,7 +8631,8 @@
       "gpt-5.4": {"input":3,"output":18,"cache_read":0.3,"context":1050000,"max_output":128000,"tiers":[{"input":6,"output":27,"cache_read":0.6,"above_context":272000}]},
       "gpt-5.4-mini": {"input":0.9,"output":5.4,"cache_read":0.09,"context":400000,"max_output":128000},
       "gpt-5.5": {"input":6,"output":36,"cache_read":0.6,"context":1050000,"max_output":128000,"tiers":[{"input":12,"output":54,"cache_read":1.2,"above_context":272000}]},
-      "gpt-5.6-terra": {"input":2.4,"output":14.4,"cache_read":0.24,"cache_write":3,"context":1050000,"max_output":128000,"tiers":[{"input":4.8,"output":21.6,"cache_read":0.48,"cache_write":6,"above_context":272000}]}
+      "gpt-5.6-terra": {"input":2.4,"output":14.4,"cache_read":0.24,"cache_write":3,"context":1050000,"max_output":128000,"tiers":[{"input":4.8,"output":21.6,"cache_read":0.48,"cache_write":6,"above_context":272000}]},
+      "gpt-6-luna": {"input":0.12,"output":0.6,"cache_read":0.012,"cache_write":0.15,"context":1050000,"max_output":128000,"tiers":[{"input":0.24,"output":0.9,"cache_read":0.024,"cache_write":0.3,"above_context":272000}]}
     },
     "runcrate": {
       "Qwen/Qwen3-235B-A22B-Instruct-2507": {"input":0.0945,"output":0.5775,"context":262144,"max_output":16384},
@@ -9268,7 +9303,7 @@
       "z-ai/glm-5.3-free": {"input":0,"output":0,"context":1000000,"max_output":131072}
     },
     "tokenwatt": {
-      "qwen/qwen3-coder-30b-a3b-instruct": {"input":0.07,"output":0.28,"context":131072,"max_output":65536}
+      "qwen/qwen3.8-27b": {"input":0.06,"output":2,"cache_read":0.03,"context":262144,"max_output":65536}
     },
     "umans-ai": {
       "umans-coder": {"input":0.15,"output":0.6,"cache_read":0.028,"context":1048576,"max_output":393215},
@@ -9297,9 +9332,9 @@
       "pareto": {"input":0.8,"output":3.2,"cache_read":0.03,"context":1048576,"max_output":131072}
     },
     "uncensuredai": {
-      "deepseek-v4.1-flash-abliterated": {"input":0.27,"output":0.95,"cache_read":0.06,"context":1000000,"max_output":131072},
-      "glm-5.3-abliterated": {"input":0.7,"output":1.95,"cache_read":0.28,"context":1048576,"max_output":131072},
-      "glm-5.3-flash-abliterated": {"input":0.22,"output":0.8,"cache_read":0.08,"context":1048576,"max_output":131072}
+      "deepseek-v4.1-flash-abliterated": {"input":0.27,"output":0.95,"cache_read":0.06,"cache_write":0.27,"context":1000000,"max_output":131072},
+      "glm-5.3-abliterated": {"input":0.39,"output":1.32,"cache_read":0.15,"cache_write":0.39,"context":1048576,"max_output":131072},
+      "glm-5.3-flash-abliterated": {"input":0.22,"output":0.8,"cache_read":0.08,"cache_write":0.22,"context":1048576,"max_output":131072}
     },
     "unorouter": {
       "claude-haiku-4-5-20251001": {"input":1.2,"output":6,"context":200000,"max_output":64000},
@@ -9821,6 +9856,7 @@
       "glm-5.2": {"input":1.2,"output":4.2,"cache_read":0.3,"context":1000000,"max_output":128000},
       "glm-5.3": {"input":1.2,"output":4.2,"cache_read":0.3,"context":1000000,"max_output":131072},
       "glm-5.3-flash": {"input":0.15,"output":0.5,"cache_read":0.04,"context":1000000,"max_output":131072},
+      "glm-5.4": {"input":1.2,"output":4.2,"cache_read":0.3,"context":1000000,"max_output":128000},
       "gpt-5-mini": {"input":0.25,"output":2,"cache_read":0.03,"context":272000,"max_output":128000},
       "gpt-5.1-codex": {"input":1.25,"output":10,"cache_read":0.125,"context":400000,"max_output":128000},
       "gpt-5.1-codex-max": {"input":1.25,"output":10,"cache_read":0.125,"context":400000,"max_output":128000},
