@@ -27,6 +27,10 @@ export const DEFAULT_IMAGES_ASSET_URL =
 export const TRAINER_CHANNELS = new Set(["dev"]);
 export const DEFAULT_TRAINER_ASSET_URL =
   "https://nexus-assets.msty.ai/msty-nexus/runtime/trainer/latest/msty-nexus-trainer.tgz";
+// The Metal image engine (msty-nexus-images-nnc) runs as the `images-fast`
+// service beside `images`. Each channel lists it once its publish exists.
+export const DEFAULT_IMAGES_FAST_ASSET_URL =
+  "https://nexus-assets.msty.ai/msty-nexus/runtime/images-nnc/latest/msty-nexus-images-nnc.tgz";
 
 // The feed is published at two paths with the same schema and signing key.
 // v2 is read by Msty Nexus Runtime 0.9.1 and earlier, which reject the whole
@@ -36,7 +40,7 @@ export const DEFAULT_TRAINER_ASSET_URL =
 // New runtimes, fields and artifact kinds go to v3 only.
 export const FEED_VERSIONS = [2, 3];
 const V2_RUNTIME_IDS = ["ollama", "llamacpp", "mlx", "foundationmodels"];
-const V3_ONLY_RUNTIME_IDS = ["images", "trainer"];
+const V3_ONLY_RUNTIME_IDS = ["images", "trainer", "images-fast"];
 
 export function parseFeedVersion(value) {
   const version = Number(value);
@@ -57,7 +61,9 @@ const LLAMA_STABLE = /^v[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$/;
 const LLAMA_STABLE_BUILD = /^\s*(?:\*\*)?Nightly build:(?:\*\*)?\s*\[?(b[0-9]+)/im;
 const KEY_ID = /^[A-Za-z0-9._-]{1,128}$/;
 const PLATFORM_PART = /^[a-z0-9][a-z0-9_]*$/;
-const RUNTIME_BACKENDS = new Set(["automatic", "cpu", "metal", "cuda", "rocm", "vulkan", "sycl"]);
+const RUNTIME_BACKENDS = new Set(["automatic", "cpu", "metal", "cuda", "rocm", "vulkan", "sycl", "nnc"]);
+// Backends that only Runtime 0.10 and later know. v2 readers reject them.
+const V3_ONLY_BACKENDS = new Set(["nnc"]);
 const PKCS8_ED25519_PREFIX = Buffer.from("302e020100300506032b657004220420", "hex");
 const SPKI_ED25519_PREFIX = Buffer.from("302a300506032b6570032100", "hex");
 
@@ -543,6 +549,59 @@ async function buildTrainerRelease(fetchImpl, channel, publishedAt, assetURL) {
   };
 }
 
+// The Metal image engine follows the image runtime's asset contract: the
+// stable channel reads latest/ and points at the immutable <version>/ copy,
+// and the dev channel reads the dev publish (latest/dev/), pinned by
+// SHA-256. Each channel lists it once its publish exists. Its manifest names
+// the `images` runtime's `nnc` variant; the feed lists it under
+// `images-fast`, the service that runs it beside `images`, so the main
+// image engine on a Mac does not change. Returns null only when the manifest
+// is not published yet (HTTP 404). Any other problem fails the refresh.
+async function buildImagesFastRelease(fetchImpl, channel, publishedAt, assetURL) {
+  const parsed = new URL(assetURL);
+  invariant(parsed.protocol === "https:" && parsed.search === "" && parsed.hash === "", "Metal image runtime asset URL must be immutable HTTPS metadata input");
+  invariant(parsed.pathname.endsWith("/images-nnc/latest/msty-nexus-images-nnc.tgz"), "Metal image runtime asset URL must be the latest msty-nexus-images-nnc.tgz alias");
+  const dev = channel === "dev";
+  if (dev) assetURL = assetURL.replace("/images-nnc/latest/", "/images-nnc/latest/dev/");
+  const prefix = assetURL.slice(0, -"msty-nexus-images-nnc.tgz".length);
+  const probe = await fetchImpl(`${prefix}runtime-manifest.json`, { method: "HEAD", redirect: "follow" });
+  if (probe.status === 404) return null;
+  const manifestResponse = await fetchWithRetry(`${prefix}runtime-manifest.json`, { fetchImpl });
+  const manifest = object(await manifestResponse.json(), "Metal image runtime manifest");
+  invariant(
+    manifest.object === "msty.nexus.images_runtime" && manifest.runtimeId === "images" && manifest.variant === "nnc",
+    "Metal image runtime manifest identity is invalid",
+  );
+  const version = string(manifest.runtimeVersion, "Metal image runtime version");
+  invariant(SEMVER.test(version), "Metal image runtime version must be semantic");
+  const checksumResponse = await fetchWithRetry(`${prefix}checksums.txt`, { fetchImpl });
+  const checksumText = await checksumResponse.text();
+  const checksumLine = checksumText.split(/\r?\n/).find((line) => line.trim().endsWith("msty-nexus-images-nnc.tgz"));
+  const sha256 = String(checksumLine ?? "").trim().split(/\s+/)[0]?.toLowerCase();
+  invariant(SHA256.test(sha256), "Metal image runtime checksum file did not contain a valid archive SHA-256");
+  const versionedURL = dev ? assetURL : assetURL.replace("/images-nnc/latest/", `/images-nnc/${version}/`);
+  const head = await fetchWithRetry(versionedURL, { fetchImpl, method: "HEAD" });
+  const sizeBytes = Number(head.headers.get("content-length"));
+  integer(sizeBytes, "Metal image runtime artifact content-length");
+  return {
+    runtimeId: "images-fast",
+    channel,
+    runtimeVersion: version,
+    publishedAt,
+    source: { type: "msty_asset", url: versionedURL },
+    artifacts: [{
+      os: "darwin",
+      arch: "arm64",
+      backend: "nnc",
+      url: versionedURL,
+      sha256,
+      sizeBytes,
+      archiveFormat: "tar.gz",
+      executablePath: `msty-nexus-images-nnc_${version}_darwin_arm64/msty-nexus-images-nnc`,
+    }],
+  };
+}
+
 async function readMLXMetadata(fetchImpl, prefix) {
   const manifestResponse = await fetchWithRetry(`${prefix}runtime-manifest.json`, { fetchImpl });
   const manifest = object(await manifestResponse.json(), "MLX runtime manifest");
@@ -625,6 +684,7 @@ export async function buildRuntimeFeed({
   imagesAssetURL = DEFAULT_IMAGES_ASSET_URL,
   trainerAssetURL = DEFAULT_TRAINER_ASSET_URL,
   trainerChannels = TRAINER_CHANNELS,
+  imagesFastAssetURL = DEFAULT_IMAGES_FAST_ASSET_URL,
 }) {
   feedVersion = parseFeedVersion(feedVersion);
   invariant(channel === "stable" || channel === "dev", "runtime feed channel must be stable or dev");
@@ -648,6 +708,11 @@ export async function buildRuntimeFeed({
   if (feedVersion >= 3 && trainerChannels.has(channel)) {
     const trainer = await buildTrainerRelease(fetchImpl, channel, publishedAt, trainerAssetURL);
     if (trainer) releases.push(trainer);
+  }
+  // The Metal image engine is v3 only too.
+  if (feedVersion >= 3) {
+    const imagesFast = await buildImagesFastRelease(fetchImpl, channel, publishedAt, imagesFastAssetURL);
+    if (imagesFast) releases.push(imagesFast);
   }
   const feed = { schemaVersion: FEED_SCHEMA_VERSION, generatedAt: publishedAt, releases };
   validateRuntimeFeed(feed, channel, { feedVersion });
@@ -692,6 +757,7 @@ export function validateRuntimeFeed(feed, expectedChannel, { feedVersion = 2 } =
       const backend = string(entry.backend, `${runtimeId}.artifacts[${index}].backend`);
       invariant(PLATFORM_PART.test(os) && PLATFORM_PART.test(arch), `${runtimeId} artifact platform must use lowercase Go naming`);
       invariant(RUNTIME_BACKENDS.has(backend), `${runtimeId} artifact backend is invalid`);
+      invariant(feedVersion >= 3 || !V3_ONLY_BACKENDS.has(backend), `${runtimeId} artifact backend ${backend} is not allowed in a v${feedVersion} feed`);
       const key = `${os}/${arch}/${backend}`;
       invariant(!seen.has(key), `${runtimeId} contains duplicate artifact ${key}`);
       seen.add(key);
