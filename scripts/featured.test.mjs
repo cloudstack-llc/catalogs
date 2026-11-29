@@ -101,6 +101,19 @@ test("builds rows from Ollama and from the Hub, with tier, tags, and a projector
   assert.deepEqual(huge.installs, [{ runtime: "mlx", repository: "mlx-community/Huge-4bit", size_bytes: 220 * GB }]);
 });
 
+test("an Ollama MLX tag rides on the Ollama install", () => {
+  const withMlx = inputs();
+  withMlx.curation.models[0].ollamaMlx = "small:8b-mlx";
+  withMlx.ollama.set("small:8b-mlx", { size: "5.5GB", model_info: {} });
+  const { artifact, problems } = buildArtifact(withMlx);
+  assert.deepEqual(problems, []);
+  const ollamaInstalls = artifact.models[0].installs.filter((install) => install.runtime === "ollama");
+  assert.equal(ollamaInstalls.length, 1);
+  assert.equal(ollamaInstalls[0].model, "small:8b");
+  assert.equal(ollamaInstalls[0].mlx_model, "small:8b-mlx");
+  assert.equal(ollamaInstalls[0].mlx_size_bytes, 5.5 * GB);
+});
+
 test("an unconfirmed reference or an unreadable size blocks publishing", () => {
   const unreadable = inputs();
   unreadable.ollama.get("small:8b").size = "about five gigs";
@@ -109,6 +122,10 @@ test("an unconfirmed reference or an unreadable size blocks publishing", () => {
   const missingTag = inputs();
   missingTag.ollama.clear();
   assert.match(buildArtifact(missingTag).problems.join("\n"), /not in the catalog/);
+
+  const missingMlxTag = inputs();
+  missingMlxTag.curation.models[0].ollamaMlx = "small:8b-mlx";
+  assert.match(buildArtifact(missingMlxTag).problems.join("\n"), /ollama mlx tag small:8b-mlx is not in the catalog/);
 
   const deadRepo = inputs();
   deadRepo.hub.trees.set("mlx-community/Huge-4bit", null);
