@@ -371,12 +371,9 @@ test("v3 leaves the image runtime out only when its manifest is missing", async 
   await assert.rejects(build({ fetchImpl: fixtureFetch({ images: "error", imagesStatus: 403 }), feedVersion: 3 }), /HTTP 403/);
 });
 
-test("v3 dev lists the trainer from its dev publish; stable and v2 never ask", async () => {
+test("v3 lists the trainer from each channel's publish; v2 never asks", async () => {
   const published = fixtureFetch({ trainer: "published" });
-  const dev = await build({ fetchImpl: published, channel: "dev", feedVersion: 3 });
-  const trainer = dev.releases.find((release) => release.runtimeId === "trainer");
-  const url = "https://nexus-assets.msty.ai/msty-nexus/runtime/trainer/latest/dev/msty-nexus-trainer.tgz";
-  assert.deepEqual(trainer.artifacts, [{
+  const artifact = (url) => [{
     os: "darwin",
     arch: "arm64",
     backend: "metal",
@@ -385,24 +382,38 @@ test("v3 dev lists the trainer from its dev publish; stable and v2 never ask", a
     sizeBytes: 126000000,
     archiveFormat: "tar.gz",
     executablePath: "bin/msty-nexus-trainer",
-  }]);
+  }];
+  const dev = await build({ fetchImpl: published, channel: "dev", feedVersion: 3 });
+  const trainer = dev.releases.find((release) => release.runtimeId === "trainer");
+  assert.deepEqual(trainer.artifacts, artifact("https://nexus-assets.msty.ai/msty-nexus/runtime/trainer/latest/dev/msty-nexus-trainer.tgz"));
   assert.equal(trainer.runtimeVersion, "0.2.0-dev.1");
 
-  for (const [channel, feedVersion] of [["stable", 3], ["dev", 2], ["stable", 2]]) {
+  // Stable reads latest/ and points at the immutable versioned copy.
+  const asked = [];
+  const stableFetch = async (target, options) => {
+    if (target.includes("/trainer/")) asked.push(target);
+    return published(target, options);
+  };
+  const stable = await build({ fetchImpl: stableFetch, channel: "stable", feedVersion: 3 });
+  const stableTrainer = stable.releases.find((release) => release.runtimeId === "trainer");
+  assert.deepEqual(stableTrainer.artifacts, artifact("https://nexus-assets.msty.ai/msty-nexus/runtime/trainer/0.2.0-dev.1/msty-nexus-trainer.tgz"));
+  assert.equal(stableTrainer.source.url, stableTrainer.artifacts[0].url);
+  assert.equal(asked.some((url) => url.includes("/latest/dev/")), false);
+  validateRuntimeFeed(stable, "stable", { feedVersion: 3 });
+
+  for (const channel of ["dev", "stable"]) {
     const fetchImpl = async (target, options) => {
-      assert.equal(target.includes("/trainer/"), false, `${channel} v${feedVersion} must not ask for the trainer`);
+      assert.equal(target.includes("/trainer/"), false, `${channel} v2 must not ask for the trainer`);
       return published(target, options);
     };
-    assert.equal(runtimeIds(await build({ fetchImpl, channel, feedVersion })).includes("trainer"), false);
+    assert.equal(runtimeIds(await build({ fetchImpl, channel, feedVersion: 2 })).includes("trainer"), false);
   }
 
-  assert.equal(runtimeIds(await build({ fetchImpl: fixtureFetch(), channel: "dev", feedVersion: 3 })).includes("trainer"), false);
+  for (const channel of ["dev", "stable"]) {
+    assert.equal(runtimeIds(await build({ fetchImpl: fixtureFetch(), channel, feedVersion: 3 })).includes("trainer"), false);
+  }
   await assert.rejects(build({ fetchImpl: fixtureFetch({ trainer: "malformed" }), channel: "dev", feedVersion: 3 }), /Trainer runtime manifest identity is invalid/);
   assert.throws(() => validateRuntimeFeed(dev, "dev"), /unsupported runtime trainer in a v2 feed/);
-  const stable = structuredClone(dev);
-  for (const release of stable.releases) release.channel = "stable";
-  stable.releases = stable.releases.filter((release) => release.runtimeId !== "foundationmodels");
-  assert.throws(() => validateRuntimeFeed(stable, "stable", { feedVersion: 3 }), /trainer is not enabled for the stable channel/);
 });
 
 test("v3 lists the Metal image engine as images-fast from each channel's publish; v2 never asks", async () => {

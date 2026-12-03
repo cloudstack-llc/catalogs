@@ -22,9 +22,8 @@ export const DEFAULT_FOUNDATIONMODELS_ASSET_URL =
 export const FOUNDATIONMODELS_CHANNELS = new Set(["dev"]);
 export const DEFAULT_IMAGES_ASSET_URL =
   "https://nexus-assets.msty.ai/msty-nexus/runtime/images/latest/msty-nexus-images.tgz";
-// The fine-tuning worker has a dev test lane only (latest/dev/). Add "stable"
-// once it has a production publish.
-export const TRAINER_CHANNELS = new Set(["dev"]);
+// The fine-tuning worker (msty-nexus-trainer). Each channel lists it once its
+// publish exists.
 export const DEFAULT_TRAINER_ASSET_URL =
   "https://nexus-assets.msty.ai/msty-nexus/runtime/trainer/latest/msty-nexus-trainer.tgz";
 // The Metal image engine (msty-nexus-images-nnc) runs as the `images-fast`
@@ -500,18 +499,19 @@ async function buildImagesRelease(fetchImpl, channel, publishedAt, assetURL) {
   };
 }
 
-// The fine-tuning worker (msty-nexus-trainer) is read from its dev test
-// publish (latest/dev/), which has no versioned copy and is pinned by
-// SHA-256. Its archive has no top folder: the Runtime launches
+// The fine-tuning worker (msty-nexus-trainer) follows the image runtime's
+// asset contract: the stable channel reads latest/ and points at the immutable
+// <version>/ copy, and the dev channel reads the dev publish (latest/dev/),
+// pinned by SHA-256. Its archive has no top folder: the Runtime launches
 // <version dir>/bin/msty-nexus-trainer. Returns null only when the manifest
 // is not published yet (HTTP 404). Any other problem fails the refresh.
 async function buildTrainerRelease(fetchImpl, channel, publishedAt, assetURL) {
   const parsed = new URL(assetURL);
   invariant(parsed.protocol === "https:" && parsed.search === "" && parsed.hash === "", "Trainer runtime asset URL must be immutable HTTPS metadata input");
   invariant(parsed.pathname.endsWith("/trainer/latest/msty-nexus-trainer.tgz"), "Trainer runtime asset URL must be the latest msty-nexus-trainer.tgz alias");
-  invariant(channel === "dev", "The trainer runtime has a dev lane only");
-  const devURL = assetURL.replace("/trainer/latest/", "/trainer/latest/dev/");
-  const prefix = devURL.slice(0, -"msty-nexus-trainer.tgz".length);
+  const dev = channel === "dev";
+  if (dev) assetURL = assetURL.replace("/trainer/latest/", "/trainer/latest/dev/");
+  const prefix = assetURL.slice(0, -"msty-nexus-trainer.tgz".length);
   const probe = await fetchImpl(`${prefix}runtime-manifest.json`, { method: "HEAD", redirect: "follow" });
   if (probe.status === 404) return null;
   const manifestResponse = await fetchWithRetry(`${prefix}runtime-manifest.json`, { fetchImpl });
@@ -527,7 +527,8 @@ async function buildTrainerRelease(fetchImpl, channel, publishedAt, assetURL) {
   const checksumLine = checksumText.split(/\r?\n/).find((line) => line.trim().endsWith("msty-nexus-trainer.tgz"));
   const sha256 = String(checksumLine ?? "").trim().split(/\s+/)[0]?.toLowerCase();
   invariant(SHA256.test(sha256), "Trainer runtime checksum file did not contain a valid archive SHA-256");
-  const head = await fetchWithRetry(devURL, { fetchImpl, method: "HEAD" });
+  const versionedURL = dev ? assetURL : assetURL.replace("/trainer/latest/", `/trainer/${version}/`);
+  const head = await fetchWithRetry(versionedURL, { fetchImpl, method: "HEAD" });
   const sizeBytes = Number(head.headers.get("content-length"));
   integer(sizeBytes, "Trainer runtime artifact content-length");
   return {
@@ -535,12 +536,12 @@ async function buildTrainerRelease(fetchImpl, channel, publishedAt, assetURL) {
     channel,
     runtimeVersion: version,
     publishedAt,
-    source: { type: "msty_asset", url: devURL },
+    source: { type: "msty_asset", url: versionedURL },
     artifacts: [{
       os: "darwin",
       arch: "arm64",
       backend: "metal",
-      url: devURL,
+      url: versionedURL,
       sha256,
       sizeBytes,
       archiveFormat: "tar.gz",
@@ -683,7 +684,6 @@ export async function buildRuntimeFeed({
   feedVersion = 2,
   imagesAssetURL = DEFAULT_IMAGES_ASSET_URL,
   trainerAssetURL = DEFAULT_TRAINER_ASSET_URL,
-  trainerChannels = TRAINER_CHANNELS,
   imagesFastAssetURL = DEFAULT_IMAGES_FAST_ASSET_URL,
 }) {
   feedVersion = parseFeedVersion(feedVersion);
@@ -704,8 +704,8 @@ export async function buildRuntimeFeed({
     const images = await buildImagesRelease(fetchImpl, channel, publishedAt, imagesAssetURL);
     if (images) releases.push(images);
   }
-  // Like images, the trainer is v3 only; it also has a dev lane only.
-  if (feedVersion >= 3 && trainerChannels.has(channel)) {
+  // Like images, the trainer is v3 only.
+  if (feedVersion >= 3) {
     const trainer = await buildTrainerRelease(fetchImpl, channel, publishedAt, trainerAssetURL);
     if (trainer) releases.push(trainer);
   }
@@ -735,10 +735,6 @@ export function validateRuntimeFeed(feed, expectedChannel, { feedVersion = 2 } =
     invariant(
       runtimeId !== "foundationmodels" || FOUNDATIONMODELS_CHANNELS.has(expectedChannel),
       `foundationmodels is not enabled for the ${expectedChannel} channel`,
-    );
-    invariant(
-      runtimeId !== "trainer" || TRAINER_CHANNELS.has(expectedChannel),
-      `trainer is not enabled for the ${expectedChannel} channel`,
     );
     invariant(!byID.has(runtimeId), `duplicate runtime ${runtimeId}`);
     byID.set(runtimeId, release);
