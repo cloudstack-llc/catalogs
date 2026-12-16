@@ -35872,6 +35872,36 @@
    "parameters": "4.65b",
    "quantization": "Q8_0",
    "arch": "gemma4"
+  },
+  "qwen3.8@ef5241626449": {
+   "parameters": "27.3b",
+   "quantization": "Q4_K_M",
+   "arch": "qwen35",
+   "projector": {
+    "arch": "clip",
+    "parameters": "461m",
+    "quantization": "BF16"
+   }
+  },
+  "qwen4@38658790d3d7": {
+   "parameters": "56.4b",
+   "quantization": "Q4_K_M",
+   "arch": "qwen4exp",
+   "projector": {
+    "arch": "clip",
+    "parameters": "447m",
+    "quantization": "BF16"
+   }
+  },
+  "inkling-2-mini@db8beafa411a": {
+   "parameters": "26.1b",
+   "quantization": "IQ4_NL",
+   "arch": "inkling2_loop",
+   "projector": {
+    "arch": "clip",
+    "parameters": "318m",
+    "quantization": "BF16"
+   }
   }
  }
 }
